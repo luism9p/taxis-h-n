@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermanos del Norte — Traslados turísticos Perú &amp; Ecuador</title>
+<meta name="description" content="Sedanes ejecutivos y minivans que te llevan puerta a puerta a Máncora, Punta Sal, Vichayito y Zorritos. Traslados turísticos seguros en el norte de Perú y sur de Ecuador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0" />
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="hero-shell" id="top">
+  <div class="hero-frame">
+
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1660337063279-1ff2c8bafc18?auto=format&fit=crop&w=2400&q=80" alt="Atardecer en la costa norte de Perú">
+    <div class="hero-scrim"></div>
+
+    <nav class="navbar">
+      <a href="#top" class="brand">
+        <img class="brand-logo" src="images/logo-tiburon.png" alt="Hermanos del Norte">
+        <span class="brand-word">Hermanos<span class="brand-word-muted"> del Norte</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#top">Inicio</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#flota">Flota</a>
+        <a href="#tarifas">Tarifas</a>
+      </div>
+      <button type="button" class="btn-dark" data-wa-default>
+        Reservar <span class="msym">arrow_outward</span>
+      </button>
+    </nav>
+
+    <div class="hero-bottom">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="msym">public</span> Traslados turísticos · Perú &amp; Ecuador</div>
+        <h1 class="hero-title">
+          <span class="hero-title-main">Viajes seguros al norte,</span>
+          <span class="hero-title-serif">confortables</span>
+        </h1>
+        <p class="hero-text">Sedanes ejecutivos y minivans que te llevan puerta a puerta a Máncora, Punta Sal, Vichayito y Zorritos. Con la calma de saber que llegas bien.</p>
+      </div>
+
+      <form class="quote-card" id="quote-form">
+        <div class="quote-head">
+          <h2>Cotiza tu<br>traslado</h2>
+          <span class="quote-icon"><span class="msym">near_me</span></span>
+        </div>
+
+        <div class="contact-block">
+          <div class="contact-text">
+            <div class="contact-label">Escríbenos</div>
+            <div class="contact-email">reservas@hermanosdelnorte.pe</div>
+          </div>
+          <div class="socials">
+            <a href="mailto:reservas@hermanosdelnorte.pe" aria-label="Correo"><span class="msym">mail</span></a>
+            <a href="https://wa.me/51904767959" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="msym">chat</span></a>
+            <a href="#" aria-label="Instagram"><span class="msym">photo_camera</span></a>
+          </div>
+        </div>
+
+        <div class="quote-fields">
+          <div class="field">
+            <span class="msym field-icon">trip_origin</span>
+            <input id="fld-partida" type="text" placeholder="Punto de partida" autocomplete="off">
+          </div>
+          <div class="field">
+            <span class="msym field-icon">place</span>
+            <input id="fld-destino" type="text" placeholder="Destino" autocomplete="off">
+          </div>
+          <div class="field field-datetime" id="dt-field">
+            <span class="msym field-icon">calendar_today</span>
+            <button type="button" id="dt-toggle" class="dt-input" aria-haspopup="true" aria-expanded="false">
+              <span id="dt-label" class="dt-placeholder">Fecha y hora</span>
+            </button>
+            <input type="hidden" id="fld-fecha" name="fecha">
+
+            <div class="dt-pop" id="dt-pop" hidden>
+              <div class="dt-cal-head">
+                <div class="dt-cal-title" id="dt-cal-title">—</div>
+                <div class="dt-cal-nav">
+                  <button type="button" class="dt-nav-btn" id="dt-prev" aria-label="Mes anterior"><span class="msym">chevron_left</span></button>
+                  <button type="button" class="dt-nav-btn" id="dt-next" aria-label="Mes siguiente"><span class="msym">chevron_right</span></button>
+                </div>
+              </div>
+              <div class="dt-weekdays">
+                <span>DO</span><span>LU</span><span>MA</span><span>MI</span><span>JU</span><span>VI</span><span>SA</span>
+              </div>
+              <div class="dt-days" id="dt-days"></div>
+              <div class="dt-divider"></div>
+              <div class="dt-time-row">
+                <div class="dt-time-left"><span class="msym">schedule</span> Hora</div>
+                <div class="dt-time-selects">
+                  <select id="dt-hour" class="dt-select" aria-label="Hora"></select>
+                  <span class="dt-colon">:</span>
+                  <select id="dt-minute" class="dt-select" aria-label="Minutos"></select>
+                </div>
+              </div>
+              <div class="dt-footer">
+                <button type="button" class="dt-link" id="dt-clear">Borrar</button>
+                <div class="dt-footer-right">
+                  <button type="button" class="dt-link" id="dt-today">Hoy</button>
+                  <button type="button" class="btn-dark dt-done" id="dt-done">Listo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-dark btn-full">
+          Buscar viaje <span class="msym">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section id="destinos" class="section">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="sec-title-bold">Rutas</span><span class="sec-title-serif"> frecuentes</span></h2>
+    <p class="sec-text">Los destinos que más nos piden en el norte peruano. Te llevamos puerta a puerta, a tu ritmo y con total tranquilidad.</p>
+    <div class="dest-grid">
+      <div class="dest-card dest-mancora">
+        <img src="https://images.unsplash.com/photo-1537669678900-0745b34cc055?auto=format&fit=crop&w=1400&q=80" alt="Playa de Máncora al atardecer">
+        <div class="dest-scrim"></div>
+        <div class="dest-label"><div class="dest-region">Piura</div><div class="dest-name">Máncora</div></div>
+      </div>
+      <div class="dest-card dest-puntasal">
+        <img src="https://images.unsplash.com/photo-1776679768423-114637549209?auto=format&fit=crop&w=1200&q=80" alt="Costa de Punta Sal">
+        <div class="dest-scrim"></div>
+        <div class="dest-label"><div class="dest-region">Tumbes</div><div class="dest-name">Punta Sal</div></div>
+      </div>
+      <div class="dest-card dest-zorritos">
+        <img src="https://images.unsplash.com/photo-1759222977064-7a75dc2b83b1?auto=format&fit=crop&w=1200&q=80" alt="Costa de Zorritos">
+        <div class="dest-scrim"></div>
+        <div class="dest-label"><div class="dest-region">Tumbes</div><div class="dest-name">Zorritos</div></div>
+      </div>
+      <div class="dest-card dest-vichayito">
+        <img src="https://images.unsplash.com/photo-1624212010388-e9dfc6a653b0?auto=format&fit=crop&w=1600&q=80" alt="Palmeras en Vichayito">
+        <div class="dest-scrim"></div>
+        <div class="dest-label"><div class="dest-region">Piura</div><div class="dest-name">Vichayito</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flota" class="section">
+  <div class="wrap">
+    <div class="flota-grid">
+      <div class="flota-img">
+        <img src="https://images.unsplash.com/photo-1547559418-8d7437f53b5b?auto=format&fit=crop&w=1400&q=80" alt="SUV ejecutiva de la flota">
+      </div>
+      <div>
+        <div class="kicker">Nuestra flota</div>
+        <h2 class="flota-title"><span class="flota-title-bold">Viaja en</span><span class="flota-title-serif">primera clase</span></h2>
+        <p class="sec-text">Sedanes ejecutivos y minivans Hyundai H1 impecables, revisados antes de cada viaje. Espacio de sobra para tu equipaje y el de toda la familia.</p>
+        <div class="tags">
+          <span class="tag"><span class="msym">ac_unit</span>Aire acondicionado</span>
+          <span class="tag"><span class="msym">wifi</span>WiFi a bordo</span>
+          <span class="tag"><span class="msym">gps_fixed</span>GPS en tiempo real</span>
+          <span class="tag"><span class="msym">airline_seat_recline_extra</span>Asientos rebatibles</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifas" class="section">
+  <div class="wrap wrap-narrow">
+    <h2 class="sec-title"><span class="sec-title-bold">Tarifas</span><span class="sec-title-serif"> sin sorpresas</span></h2>
+    <p class="sec-text">Precios referenciales por vehículo. Confirmamos la tarifa final por WhatsApp según fecha y punto exacto de recogida.</p>
+    <div class="tariff-list">
+      <div class="tariff-row"><span class="tariff-ruta">Aeropuerto Tumbes — Punta Sal</span><span class="tariff-precio">S/ 130</span></div>
+      <div class="tariff-row"><span class="tariff-ruta">Tumbes — Máncora</span><span class="tariff-precio">S/ 180</span></div>
+      <div class="tariff-row"><span class="tariff-ruta">Máncora — Vichayito</span><span class="tariff-precio">S/ 60</span></div>
+      <div class="tariff-row"><span class="tariff-ruta">Tumbes — Zorritos</span><span class="tariff-precio">S/ 80</span></div>
+      <div class="tariff-row"><span class="tariff-ruta">Machala (EC) — Máncora</span><span class="tariff-precio">$ 90</span></div>
+      <div class="tariff-row"><span class="tariff-ruta">Guayaquil (EC) — Máncora</span><span class="tariff-precio">$ 160</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap wrap-wide">
+    <img class="footer-logo" src="images/logo-tiburon.png" alt="Hermanos del Norte">
+    <div class="footer-word">HERMANOS<br>DEL <span class="footer-word-serif">Norte</span></div>
+    <div class="footer-divider"></div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-heading">Navegación</div>
+        <div class="footer-links">
+          <a href="#top">Inicio</a>
+          <a href="#destinos">Destinos</a>
+          <a href="#flota">Flota</a>
+          <a href="#tarifas">Tarifas</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Contacto</div>
+        <div class="footer-links">
+          <span>Tumbes — Perú</span>
+          <a href="tel:+51904767959">+51 904 767 959</a>
+          <a href="mailto:reservas@hermanosdelnorte.pe">reservas@hermanosdelnorte.pe</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Reserva</div>
+        <button type="button" class="btn-outline" data-wa-default>
+          <span class="msym">chat</span> Escríbenos por WhatsApp
+        </button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footer-year">© 2026 Hermanos del Norte. Todos los derechos reservados.</span>
+      <span>Perú · Ecuador</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
