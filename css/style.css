@@ -36,7 +36,7 @@ img{display:block;max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;padding-right:6px;min-width:0}
 .brand-logo{width:34px;height:34px;object-fit:contain;flex:none}
 .brand-word{font-weight:700;font-size:16px;letter-spacing:-.3px;color:#111;white-space:nowrap}
-.brand-word-muted{color:#8a8a86;font-weight:600}
+.brand-word-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:19px;letter-spacing:0}
 .nav-links{display:none;align-items:center;gap:20px;padding:0 6px;margin-left:auto}
 .nav-links a{font-size:14px;font-weight:500;color:#3a3a38;padding:6px 4px}
 .nav-links a:hover{color:#111}
@@ -45,6 +45,7 @@ img{display:block;max-width:100%}
 @media (max-width:400px){
   .navbar{gap:6px;padding:6px 6px 6px 12px}
   .brand-word{font-size:13.5px}
+  .brand-word-serif{font-size:16px}
   .brand-logo{width:28px;height:28px}
   .navbar .btn-dark{font-size:12px;padding:9px 13px;gap:5px}
 }
