@@ -8,10 +8,18 @@ img{display:block;max-width:100%}
 .msym{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased;user-select:none}
 
 @keyframes ed-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+@keyframes icon-bounce{0%{transform:translateY(-50%) scale(1)}45%{transform:translateY(-50%) scale(1.18)}100%{transform:translateY(-50%) scale(1)}}
+
+/* ===== Reveal on scroll ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:none}
 
 /* ===== Buttons ===== */
-.btn-dark{display:flex;align-items:center;justify-content:center;gap:8px;background:#111;color:#fff;border:none;font-weight:600;font-size:14px;padding:12px 20px;border-radius:100px;cursor:pointer;transition:transform .18s,background .18s}
-.btn-dark:hover{transform:translateY(-1px);background:#000}
+.btn-dark{display:flex;align-items:center;justify-content:center;gap:8px;background:#111;color:#fff;border:none;font-weight:600;font-size:14px;padding:12px 20px;border-radius:100px;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s}
+.btn-dark:hover{transform:translateY(-1px) scale(1.02);background:#000}
+.btn-dark .msym{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.btn-dark:hover .msym{transform:translateX(4px)}
 .btn-full{width:100%;padding:16px;font-size:15.5px}
 .btn-outline{display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);font-weight:600;font-size:15px;padding:14px 22px;border-radius:100px;cursor:pointer;transition:all .18s}
 .btn-outline:hover{background:#fff;color:#111;border-color:#fff}
@@ -19,7 +27,8 @@ img{display:block;max-width:100%}
 /* ===== Hero shell / frame ===== */
 .hero-shell{width:100vw;min-height:100vh;padding:10px;background:#0b0a09}
 .hero-frame{position:relative;width:100%;min-height:calc(100vh - 20px);border-radius:20px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg-wrap{position:absolute;inset:-100px 0 0;overflow:hidden;will-change:transform}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 28s ease-in-out infinite alternate;will-change:transform}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.42) 0%,rgba(11,10,9,.12) 34%,rgba(11,10,9,.28) 62%,rgba(11,10,9,.72) 100%);pointer-events:none}
 
 /* ===== Navbar ===== */
@@ -69,7 +78,9 @@ img{display:block;max-width:100%}
 
 .quote-fields{margin-top:20px;display:flex;flex-direction:column;gap:12px}
 .field{position:relative}
-.field-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#111;pointer-events:none}
+.field-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#9a9a95;pointer-events:none;transition:color .25s ease}
+.field:focus-within .field-icon{color:#111;animation:icon-bounce .35s cubic-bezier(.22,1,.36,1)}
+.field-datetime:has(.dt-input.is-open) .field-icon{color:#111;animation:icon-bounce .35s cubic-bezier(.22,1,.36,1)}
 .field input{width:100%;padding:15px 16px 15px 46px;border-radius:100px;font-size:14.5px;color:#111;background:#fff;transition:border-color .18s,box-shadow .18s;border:1.5px solid #ececE7}
 .field input:focus{border-color:#111;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
 
@@ -122,10 +133,20 @@ img{display:block;max-width:100%}
 
 /* ===== Destinos grid ===== */
 .dest-grid{display:flex;flex-direction:column;gap:16px}
-.dest-card{position:relative;border-radius:22px;overflow:hidden;height:260px}
-.dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dest-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,0) 52%,rgba(11,10,9,.6) 100%);pointer-events:none}
-.dest-label{position:absolute;left:0;right:0;bottom:0;padding:24px;pointer-events:none}
+.dest-card{position:relative;border-radius:22px;overflow:hidden;height:260px;cursor:pointer}
+.dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform .9s cubic-bezier(.22,1,.36,1),filter .6s ease;filter:brightness(1)}
+.dest-card:hover img{filter:brightness(.82)}
+.dest-card.dir-top:hover img{transform:scale(1.1) translateY(-14px)}
+.dest-card.dir-bottom:hover img{transform:scale(1.1) translateY(14px)}
+.dest-card.dir-left:hover img{transform:scale(1.1) translateX(-14px)}
+.dest-card.dir-right:hover img{transform:scale(1.1) translateX(14px)}
+.dest-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,0) 52%,rgba(11,10,9,.6) 100%);pointer-events:none;transition:opacity .5s ease}
+.dest-card:hover .dest-scrim{opacity:.85}
+.dest-label{position:absolute;left:0;right:0;bottom:0;padding:24px;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.dest-card.dir-top:hover .dest-label{transform:translateY(6px)}
+.dest-card.dir-bottom:hover .dest-label{transform:translateY(-6px)}
+.dest-card.dir-left:hover .dest-label{transform:translateX(6px)}
+.dest-card.dir-right:hover .dest-label{transform:translateX(-6px)}
 .dest-region{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:6px}
 .dest-name{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:32px;color:#fff;line-height:1}
 .dest-mancora{height:320px}
@@ -183,4 +204,13 @@ img{display:block;max-width:100%}
   .footer{padding:clamp(96px,13vh,150px) clamp(40px,6vw,90px)}
   .footer-divider{margin:clamp(44px,6vw,74px) 0 46px}
   .footer-bottom{margin-top:clamp(48px,7vw,80px)}
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion:reduce){
+  .hero-bg{animation:none}
+  .hero-copy,.quote-card{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .dest-card img,.dest-label,.btn-dark,.btn-dark .msym{transition:none}
+  .field:focus-within .field-icon,.field-datetime:has(.dt-input.is-open) .field-icon{animation:none}
 }

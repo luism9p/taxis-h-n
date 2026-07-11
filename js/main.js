@@ -32,7 +32,90 @@
     yearEl.textContent = '© ' + new Date().getFullYear() + ' Hermanos del Norte. Todos los derechos reservados.';
   }
 
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   initDateTimePicker();
+  initDirectionAwareCards();
+  initHeroParallax();
+  initRevealOnScroll();
+
+  function initHeroParallax(){
+    if (reducedMotion) return;
+    var wrap = document.querySelector('.hero-bg-wrap');
+    var shell = document.querySelector('.hero-shell');
+    if (!wrap || !shell) return;
+
+    var ticking = false;
+
+    function update(){
+      ticking = false;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      if (sy > shell.offsetHeight) return;
+      var y = Math.min(sy * 0.12, 100);
+      wrap.style.transform = 'translateY(' + y + 'px)';
+    }
+
+    window.addEventListener('scroll', function(){
+      if (!ticking){
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+  }
+
+  function initRevealOnScroll(){
+    if (reducedMotion || !('IntersectionObserver' in window)) return;
+
+    var els = document.querySelectorAll(
+      '.sec-title, .sec-text, .dest-card, .flota-img, .kicker, .flota-title, .tags, .tariff-row, .footer-word, .footer-grid > div'
+    );
+
+    var parents = [];
+    var counts = [];
+    els.forEach(function(el){
+      el.classList.add('reveal');
+      var p = el.parentElement;
+      var i = parents.indexOf(p);
+      if (i === -1){
+        parents.push(p);
+        counts.push(0);
+        i = parents.length - 1;
+      }
+      el.style.transitionDelay = (counts[i] * 90) + 'ms';
+      counts[i]++;
+    });
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  function initDirectionAwareCards(){
+    var DIRS = ['top', 'right', 'bottom', 'left'];
+
+    function getDirection(e, el){
+      var rect = el.getBoundingClientRect();
+      var w = rect.width, h = rect.height;
+      var x = e.clientX - rect.left - (w / 2) * (w > h ? h / w : 1);
+      var y = e.clientY - rect.top - (h / 2) * (h > w ? w / h : 1);
+      return Math.round(Math.atan2(y, x) / 1.57079633 + 5) % 4;
+    }
+
+    document.querySelectorAll('.dest-card').forEach(function(card){
+      card.addEventListener('mouseenter', function(e){
+        var dir = DIRS[getDirection(e, card)];
+        card.classList.remove('dir-top', 'dir-right', 'dir-bottom', 'dir-left');
+        card.classList.add('dir-' + dir);
+      });
+    });
+  }
 
   function initDateTimePicker(){
     var field = document.getElementById('dt-field');
