@@ -64,7 +64,7 @@
   }
 
   function initRevealOnScroll(){
-    if (reducedMotion || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
 
     var els = document.querySelectorAll(
       '.sec-title, .sec-text, .dest-card, .flota-img, .kicker, .flota-title, .tags, .tariff-row, .footer-word, .footer-grid > div'

@@ -207,10 +207,9 @@ img{display:block;max-width:100%}
 }
 
 /* ===== Reduced motion ===== */
+/* Only the scroll-linked parallax (the classic vestibular trigger) is removed.
+   Kenburns, reveal-on-scroll and hover/focus microinteractions stay, just with
+   a shorter travel distance, per WCAG 2.3.3 ("reduce", not "eliminate"). */
 @media (prefers-reduced-motion:reduce){
-  .hero-bg{animation:none}
-  .hero-copy,.quote-card{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
-  .dest-card img,.dest-label,.btn-dark,.btn-dark .msym{transition:none}
-  .field:focus-within .field-icon,.field-datetime:has(.dt-input.is-open) .field-icon{animation:none}
+  .reveal{transform:translateY(10px)}
 }
