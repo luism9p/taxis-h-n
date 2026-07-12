@@ -53,6 +53,7 @@ img{display:block;max-width:100%}
 /* ===== Hero bottom zone ===== */
 .hero-bottom{position:relative;z-index:15;padding:96px 20px 32px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:22px}
 .hero-copy{max-width:640px;animation:ed-rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-logo{display:block;width:clamp(56px,11vw,96px);height:auto;margin:0 0 18px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:500;letter-spacing:.4px;margin-bottom:22px}
 .hero-badge .msym{font-size:16px}
 .hero-title{margin:0;font-size:clamp(40px,12vw,60px);line-height:.94}
@@ -190,6 +191,7 @@ img{display:block;max-width:100%}
   .navbar{top:26px;left:26px;right:auto;gap:22px}
   .nav-links{display:flex}
   .hero-bottom{position:absolute;left:0;right:0;bottom:0;top:auto;padding:0 44px 44px;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:32px}
+  .hero-logo{width:clamp(80px,7vw,140px);margin-bottom:26px}
   .hero-title{font-size:clamp(48px,6.4vw,92px)}
   .quote-card{padding:30px;width:min(430px,42%)}
   .section{padding:clamp(96px,13vh,150px) clamp(40px,6vw,90px)}
