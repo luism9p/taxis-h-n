@@ -1,0 +1,78 @@
+---
+import { Picture } from 'astro:assets';
+import { fotos } from '../data/fotos';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import CotizadorRapido from './CotizadorRapido.astro';
+---
+
+<!--
+  Escritorio: la foto llena toda la sección y el cotizador va al lado del texto.
+  Móvil: la foto va detrás del texto y el cotizador baja debajo.
+-->
+<section
+  id="inicio"
+  aria-labelledby="titulo-inicio"
+  class="relative lg:flex lg:min-h-[clamp(40rem,100svh,56.25rem)] lg:items-center"
+>
+  <div
+    class="hero-rejilla lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-8 lg:pl-6 xl:grid-cols-[minmax(0,1fr)_23rem]"
+  >
+    <div
+      class="relative flex min-h-[clamp(40rem,100svh,56.25rem)] flex-col px-4 pb-8 pt-28 sm:px-6 lg:static lg:min-h-0 lg:px-0 lg:pb-12"
+    >
+      <!-- En escritorio este bloque se ancla a la sección entera. -->
+      <div class="absolute inset-0 overflow-hidden">
+        <Picture
+          src={fotos.hero.src}
+          alt={fotos.hero.alt}
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1280, 1672]}
+          sizes="(max-width: 1023px) 1600px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          pictureAttributes={{ class: 'block size-full' }}
+          class="size-full object-cover object-[95%_50%] lg:object-[65%_50%]"
+        />
+        <div aria-hidden="true" class="hero-velo absolute inset-0"></div>
+      </div>
+
+      <div
+        class="sobre-oscuro relative isolate flex flex-1 flex-col justify-between gap-6 text-blanco lg:block lg:space-y-8"
+      >
+        <div class="hero-sombra relative space-y-4 sm:space-y-6">
+          <p
+            class="inline-block rounded-full border border-blanco/20 bg-asfalto/40 px-4 py-1.5 text-xs font-medium backdrop-blur-md sm:text-sm"
+          >
+            Traslados ejecutivos y turísticos · Tumbes y playas
+          </p>
+          <h1
+            id="titulo-inicio"
+            class="text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-5xl xl:text-7xl"
+          >
+            Todo el norte,
+            <span class="mt-1 block font-serif text-[1.15em] font-normal italic">sin apuros.</span>
+          </h1>
+          <p class="max-w-xl text-base leading-relaxed sm:text-lg">
+            Autos, camionetas y vans con chofer. Del aeropuerto de Tumbes o Talara a cualquier playa o
+            ciudad del norte, con precio fijo.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <BotonWhatsApp icono class="px-6 py-3.5 text-sm sm:px-7 sm:text-base">
+            Reservar por WhatsApp
+          </BotonWhatsApp>
+          <a
+            href="#rutas"
+            class="inline-flex items-center gap-2 rounded-full border border-blanco bg-asfalto/40 px-6 py-3.5 font-medium backdrop-blur-md transition hover:bg-asfalto/60"
+          >
+            Ver tarifas <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center px-4 pt-8 sm:px-6 lg:relative lg:px-0 lg:pb-5 lg:pt-24">
+      <CotizadorRapido />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import Beneficios from '../components/Beneficios.astro';
+import Boleto from '../components/Boleto.astro';
+import Conductores from '../components/Conductores.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Navbar from '../components/Navbar.astro';
+import Rutas from '../components/Rutas.astro';
+import Vehiculo from '../components/Vehiculo.astro';
+import { sitio } from '../data/sitio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo={sitio.titulo} descripcion={sitio.descripcion}>
+  <Navbar />
+  <main id="contenido">
+    <Hero />
+    <Beneficios />
+    <Rutas />
+    <Boleto />
+    <Vehiculo />
+    <Conductores />
+    <CtaFinal />
+  </main>
+  <Footer />
+</Base>

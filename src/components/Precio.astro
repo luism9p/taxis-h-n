@@ -1,0 +1,36 @@
+---
+import { SIN_TARIFA } from '../scripts/cotizacion';
+
+interface Props {
+  /** null = sin tarifa definida. */
+  precio: string | null;
+  prefijo?: string;
+  /** Renderiza ambos estados para que un script pueda alternarlos. */
+  dinamico?: boolean;
+  class?: string;
+}
+
+const { precio, prefijo = '', dinamico = false, class: clase = 'text-xl' } = Astro.props;
+---
+
+{
+  (precio || dinamico) && (
+    <span
+      data-precio
+      hidden={!precio}
+      class:list={[
+        'inline-block whitespace-nowrap rounded-lg bg-amarillo px-3 py-1 font-extrabold text-asfalto',
+        clase,
+      ]}
+    >
+      {precio && `${prefijo}${precio}`}
+    </span>
+  )
+}
+{
+  (!precio || dinamico) && (
+    <span data-sin-precio hidden={Boolean(precio)} class="inline-block text-base font-bold text-asfalto">
+      {SIN_TARIFA}
+    </span>
+  )
+}

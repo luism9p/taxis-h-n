@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import { avisoImagen, fotos } from '../data/fotos';
+import DestinosDestacados from './DestinosDestacados.astro';
+import EncabezadoSeccion from './EncabezadoSeccion.astro';
+import Tarifario from './Tarifario.astro';
+
+const foto = fotos.destacado;
+---
+
+<section id="rutas" aria-labelledby="titulo-rutas" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+  <EncabezadoSeccion
+    id="titulo-rutas"
+    sobretitulo="Tarifario oficial"
+    titulo="Rutas oficiales costeras"
+    texto="Precios fijos por vehículo desde los aeropuertos de Tumbes y Talara."
+  />
+
+  <DestinosDestacados />
+
+  <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+    <!-- En móvil la tabla va primero; en escritorio la foto queda al lado. -->
+    <div class="lg:order-2 lg:col-span-8">
+      <Tarifario />
+    </div>
+    <figure
+      class="relative aspect-4/3 overflow-hidden rounded-3xl border border-linea shadow-sm lg:sticky lg:top-28 lg:order-1 lg:col-span-4 lg:aspect-auto lg:h-145"
+    >
+      <Picture
+        src={foto.src}
+        alt={foto.alt}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 840, 1086]}
+        sizes="(min-width: 1024px) 33vw, 100vw"
+        class="size-full object-cover"
+        pictureAttributes={{ class: 'block size-full' }}
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-linear-to-t from-asfalto/90 via-asfalto/70 via-35% to-transparent to-70%"
+      >
+      </div>
+      <p class="absolute left-5 top-5 rounded-full bg-blanco/90 px-4 py-1.5 text-xs font-semibold">
+        {foto.etiqueta}
+      </p>
+      <figcaption class="absolute inset-x-6 bottom-6 space-y-2 text-blanco">
+        <p class="text-xs uppercase tracking-widest">{foto.sobretitulo}</p>
+        <p class="text-xl font-bold leading-snug">{foto.texto}</p>
+        {avisoImagen && <p class="text-xs">{avisoImagen}</p>}
+      </figcaption>
+    </figure>
+  </div>
+</section>

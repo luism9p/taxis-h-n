@@ -1,0 +1,36 @@
+---
+import { conductoresVisibles, tituloConductores, unSoloChofer } from '../data/conductores';
+import { menu } from '../data/sitio';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Marca from './Marca.astro';
+
+const enlaces = menu
+  .filter((e) => e.href !== '#conductores' || conductoresVisibles.length > 0)
+  .map((e) => (e.href === '#conductores' && unSoloChofer ? { ...e, texto: tituloConductores } : e));
+---
+
+<header class="pointer-events-none fixed inset-x-0 top-5 z-50 px-4 sm:px-6">
+  <div
+    class="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-linea bg-blanco/90 py-2 pl-4 pr-2 shadow-md backdrop-blur-md sm:pl-5 sm:pr-2.5"
+  >
+    <a href="#inicio" class="min-w-0 rounded-full">
+      <Marca claseTexto="text-sm font-bold tracking-tight sm:text-lg" />
+    </a>
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-8 text-sm font-medium text-gris">
+        {
+          enlaces.map(({ texto, href }) => (
+            <li>
+              <a href={href} class="rounded py-2 transition-colors hover:text-asfalto">
+                {texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <BotonWhatsApp variante="oscuro" class="min-h-11 shrink-0 px-5 text-sm">
+      Reservar <span aria-hidden="true">↗</span>
+    </BotonWhatsApp>
+  </div>
+</header>

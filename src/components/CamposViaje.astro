@@ -1,0 +1,100 @@
+---
+/** Campos que comparten el cotizador de la portada y el boleto. */
+import { origenes, viajeInicial } from '../data/rutas';
+import { equipajes, grupoInicial, pasajerosLimite } from '../data/vehiculos';
+import { destinosDe } from '../scripts/cotizacion';
+
+interface Props {
+  /** Prefijo único para los id. */
+  prefijo: string;
+  claseEtiqueta: string;
+  claseControl: string;
+  /** Clases extra para los campos que ocupan todo el ancho. */
+  claseAncho?: string;
+  /** Clases extra solo para el equipaje. */
+  claseEquipaje?: string;
+}
+
+const { prefijo, claseEtiqueta, claseControl, claseAncho, claseEquipaje = claseAncho } = Astro.props;
+const opcionesOrigen = [
+  ...origenes.map(({ id, nombre }) => ({ id, nombre })),
+  { id: 'otro', nombre: 'Otro' },
+];
+const botonPaso =
+  'grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-gris/70 bg-blanco text-xl font-bold leading-none aria-disabled:cursor-not-allowed aria-disabled:opacity-40 lg:size-10';
+---
+
+<div class:list={['min-w-0 space-y-1', claseAncho]}>
+  <label for={`${prefijo}-origen`} class={claseEtiqueta}>Origen</label>
+  <select id={`${prefijo}-origen`} data-campo="origen" class={claseControl}>
+    {
+      opcionesOrigen.map(({ id, nombre }) => (
+        <option value={id} selected={id === viajeInicial.origen}>
+          {nombre}
+        </option>
+      ))
+    }
+  </select>
+</div>
+<div class:list={['min-w-0 space-y-1', claseAncho]}>
+  <label for={`${prefijo}-destino`} class={claseEtiqueta}>Destino</label>
+  <select id={`${prefijo}-destino`} data-campo="destino" class={claseControl}>
+    {
+      destinosDe(viajeInicial.origen).map((nombre) => (
+        <option value={nombre} selected={nombre === viajeInicial.destino}>
+          {nombre}
+        </option>
+      ))
+    }
+  </select>
+</div>
+<div class="min-w-0 space-y-1">
+  <label for={`${prefijo}-fecha`} class={claseEtiqueta}>Fecha</label>
+  <input type="date" id={`${prefijo}-fecha`} data-campo="fecha" class={claseControl} />
+</div>
+<div class="min-w-0 space-y-1">
+  <label for={`${prefijo}-pasajeros`} class={claseEtiqueta}>¿Cuántos viajan?</label>
+  <div class="flex items-center gap-1">
+    <button type="button" data-paso="-1" aria-label="Quitar un pasajero" class={botonPaso}>
+      <span aria-hidden="true">−</span>
+    </button>
+    <input
+      type="number"
+      id={`${prefijo}-pasajeros`}
+      data-campo="pasajeros"
+      min={pasajerosLimite.minimo}
+      max={pasajerosLimite.maximo}
+      step="1"
+      value={grupoInicial.pasajeros}
+      inputmode="numeric"
+      class="contador min-h-11 w-full min-w-0 rounded-xl bg-transparent text-center text-lg font-extrabold lg:min-h-10"
+    />
+    <button type="button" data-paso="1" aria-label="Agregar un pasajero" class={botonPaso}>
+      <span aria-hidden="true">+</span>
+    </button>
+  </div>
+  <span data-aviso-pasajeros aria-live="polite" class="sr-only"></span>
+</div>
+<fieldset class:list={['min-w-0', claseEquipaje]}>
+  <legend class:list={['mb-1', claseEtiqueta]}>Equipaje</legend>
+  <div class="grid grid-cols-3 gap-1.5">
+    {
+      equipajes.map(({ id, nombre, detalle }) => (
+        <label class="flex cursor-pointer">
+          <input
+            type="radio"
+            name={`${prefijo}-equipaje`}
+            value={id}
+            data-campo="equipaje"
+            checked={id === grupoInicial.equipaje}
+            class="peer sr-only"
+          />
+          <span class="flex w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-gris/70 bg-blanco px-1 py-1.5 text-center transition-colors peer-checked:border-asfalto peer-checked:bg-asfalto peer-checked:text-blanco peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pacifico">
+            <span class="text-sm font-bold">{nombre}</span>
+            <span class="text-[0.6875rem] leading-tight">{detalle}</span>
+          </span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

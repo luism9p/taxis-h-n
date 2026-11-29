@@ -1,0 +1,29 @@
+---
+import { contacto } from '../data/contacto';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+---
+
+<section aria-labelledby="titulo-cta" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+  <div class="sobre-oscuro rounded-3xl bg-pacifico p-7 text-blanco shadow-xl sm:rounded-4xl sm:p-14 lg:p-16">
+    <div class="max-w-3xl space-y-6">
+      <h2 id="titulo-cta" class="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+        ¿A dónde te <span class="font-serif font-normal italic">llevamos?</span>
+      </h2>
+      <p class="text-base leading-relaxed sm:text-lg">
+        Escríbenos con los detalles de tu vuelo u hotel. Coordinamos tu chofer para que viajes
+        tranquilo desde el primer momento en Tumbes.
+      </p>
+      <div class="flex flex-col items-stretch gap-4 pt-2 sm:flex-row sm:items-center">
+        <BotonWhatsApp icono class="px-6 py-4 text-sm sm:px-8 sm:text-base">
+          <span>Escribir por WhatsApp <span class="whitespace-nowrap">({contacto.telefono})</span></span>
+        </BotonWhatsApp>
+        <a
+          href={`tel:+${contacto.whatsapp}`}
+          class="rounded-full border border-blanco/40 bg-blanco/10 px-6 py-4 text-center text-sm font-medium transition hover:bg-blanco/20 sm:text-base"
+        >
+          Llamada directa
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

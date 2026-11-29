@@ -1,0 +1,48 @@
+---
+import { mensajesWhatsApp } from '../data/contacto';
+import { enlaceWhatsApp } from '../scripts/cotizacion';
+
+interface Props {
+  /** "principal" es el botón amarillo de la página. */
+  variante?: 'principal' | 'oscuro';
+  mensaje?: string;
+  icono?: boolean;
+  /** Nombre accesible cuando el texto visible no basta. */
+  etiqueta?: string;
+  class?: string;
+}
+
+const {
+  variante = 'principal',
+  mensaje = mensajesWhatsApp.reservar,
+  icono = false,
+  etiqueta,
+  class: clase,
+} = Astro.props;
+
+const estilos = {
+  principal: 'bg-amarillo font-bold text-asfalto hover:brightness-105',
+  oscuro: 'bg-asfalto font-semibold text-blanco hover:bg-asfalto/85',
+};
+---
+
+<a
+  href={enlaceWhatsApp(mensaje)}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={etiqueta}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-full text-center transition',
+    estilos[variante],
+    clase,
+  ]}
+>
+  <slot />
+  {
+    icono && (
+      <svg aria-hidden="true" class="size-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z" />
+      </svg>
+    )
+  }
+</a>

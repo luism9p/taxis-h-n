@@ -1,0 +1,54 @@
+---
+import { destacados, origenes } from '../data/rutas';
+import { buscarMonto, formatearPrecio, mensajeReserva } from '../scripts/cotizacion';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Precio from './Precio.astro';
+
+const vehiculo = 'auto';
+
+const tarjetas = destacados.map(({ nombre, tramos }) => {
+  const [mejor] = tramos
+    .map((tramo) => {
+      const monto = buscarMonto(tramo.origen, tramo.destino, vehiculo);
+      // Detiene la compilación si un nombre no coincide con las tablas.
+      if (monto === undefined) throw new Error(`Sin tarifa: ${tramo.origen} → ${tramo.destino}`);
+      return { ...tramo, monto };
+    })
+    .sort((a, b) => a.monto - b.monto);
+  return {
+    nombre,
+    precio: formatearPrecio(mejor.monto),
+    desde: origenes.find((o) => o.id === mejor.origen)!.nombre,
+    mensaje: mensajeReserva(mejor.origen, mejor.destino, vehiculo),
+  };
+});
+---
+
+<div class="mb-12">
+  <h3 class="mb-4 text-xl font-bold tracking-tight">Los más pedidos</h3>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      tarjetas.map(({ nombre, precio, desde, mensaje }) => (
+        <li class="flex flex-col justify-between gap-5 rounded-3xl border border-linea bg-blanco p-5 shadow-sm">
+          <div class="space-y-1">
+            <h4 class="text-lg font-bold leading-snug">{nombre}</h4>
+            <p class="text-xs text-gris">En auto, desde el {desde.replace('Aeropuerto', 'aeropuerto')}</p>
+          </div>
+          <div class="space-y-3">
+            <p>
+              <Precio precio={precio} prefijo="Desde " class="text-xl" />
+            </p>
+            <BotonWhatsApp
+              variante="oscuro"
+              mensaje={mensaje}
+              etiqueta={`Reservar traslado a ${nombre} por WhatsApp`}
+              class="min-h-11 w-full text-sm"
+            >
+              Reservar
+            </BotonWhatsApp>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>

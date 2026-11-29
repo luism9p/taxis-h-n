@@ -1,0 +1,72 @@
+---
+import { contacto, mensajesWhatsApp } from '../data/contacto';
+import { destinosPrincipales } from '../data/rutas';
+import { sitio } from '../data/sitio';
+import { enlaceWhatsApp } from '../scripts/cotizacion';
+import Marca from './Marca.astro';
+---
+
+<footer class="sobre-oscuro bg-asfalto pb-12 pt-16 text-crema">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-12">
+    <div class="space-y-4 md:col-span-5">
+      <Marca claro claseLogo="size-10" claseTexto="text-xl font-bold tracking-tight" />
+      <p class="max-w-sm text-sm leading-relaxed text-crema/75">
+        Servicio privado de traslado turístico y corporativo en el norte del Perú. Conectamos
+        aeropuertos y playas.
+      </p>
+    </div>
+
+    <div class="space-y-3 md:col-span-4">
+      <h2 class="text-xs font-extrabold uppercase tracking-widest">Destinos principales</h2>
+      <ul class="text-sm text-crema/75">
+        {
+          destinosPrincipales.map((destino) => (
+            <li>
+              <a href="#rutas" class="inline-block py-1 transition-colors hover:text-crema">
+                {destino}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="space-y-3 text-sm text-crema/75 md:col-span-3">
+      <h2 class="text-xs font-extrabold uppercase tracking-widest text-crema">Contacto directo</h2>
+      <p>
+        WhatsApp:
+        <a
+          href={enlaceWhatsApp(mensajesWhatsApp.reservar)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block py-1 text-crema underline underline-offset-4"
+        >
+          {contacto.telefono}
+        </a>
+      </p>
+      <p>{contacto.ubicacion}</p>
+    </div>
+  </div>
+
+  <div
+    class="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-crema/15 px-4 pt-10 text-center text-xs text-crema/75 sm:flex-row sm:px-6 sm:text-left"
+  >
+    <p>
+      © <span data-anio>{new Date().getFullYear()}</span>
+      {sitio.nombre} Traslados Turísticos. Todos los derechos reservados.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-6">
+      <span>Tumbes · Piura · Costa Norte</span>
+      <a href="#inicio" class="inline-block py-2 transition-colors hover:text-crema">
+        Volver arriba <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // El HTML es estático: así el año sigue al día aunque no se vuelva a compilar.
+  document.querySelectorAll('[data-anio]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
