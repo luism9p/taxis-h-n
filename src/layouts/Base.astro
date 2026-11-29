@@ -37,8 +37,7 @@ const datosNegocio = jsonLd({
     addressCountry: negocio.pais,
   },
   areaServed: negocio.zonas.map((name) => ({ '@type': 'Place', name })),
-  // TODO: confirmar con cliente la atención 24/7 antes de activar (ver sitio.ts).
-  // openingHours: negocio.horario,
+  openingHours: negocio.horario,
 });
 ---
 
