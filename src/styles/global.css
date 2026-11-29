@@ -18,9 +18,23 @@
 }
 
 @layer base {
-  html {
-    /* Deja libre el menú flotante al saltar a una sección. */
-    scroll-padding-top: 6rem;
+  /*
+   * Espacio para el menú flotante al saltar a una sección. Cada sección ya trae margen
+   * interior, así que basta un poco más para que el título quede debajo del menú.
+   */
+  section[id] {
+    scroll-margin-top: 2.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    section[id] {
+      scroll-margin-top: 0.75rem;
+    }
+  }
+
+  /* Al tabular, el elemento enfocado no queda escondido bajo el menú. */
+  :where(a, button, input, select, summary) {
+    scroll-margin-top: 6rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -42,6 +56,16 @@
   :focus-visible {
     outline: 3px solid var(--color-pacifico);
     outline-offset: 3px;
+  }
+
+  /* Una sección entera enfocada muestra el borde por dentro. */
+  section:focus-visible,
+  main:focus-visible {
+    outline-offset: -3px;
+  }
+
+  #inicio:focus-visible {
+    outline-color: var(--color-crema);
   }
 
   /* El azul no contrasta lo suficiente sobre foto oscura, asfalto ni azul. */

@@ -1,20 +1,25 @@
 ---
 import { conductoresVisibles, tituloConductores, unSoloChofer } from '../data/conductores';
 import { menu } from '../data/sitio';
+import { enlaceSeccion } from '../scripts/enlaces';
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import Marca from './Marca.astro';
 
+const ruta = Astro.url.pathname;
 const enlaces = menu
-  .filter((e) => e.href !== '/#conductores' || conductoresVisibles.length > 0)
-  .map((e) => (e.href === '/#conductores' && unSoloChofer ? { ...e, texto: tituloConductores } : e));
+  .filter((e) => e.href !== '#conductores' || conductoresVisibles.length > 0)
+  .map(({ texto, href }) => ({
+    texto: href === '#conductores' && unSoloChofer ? tituloConductores : texto,
+    href: enlaceSeccion(href, ruta),
+  }));
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-5 z-50 px-4 sm:px-6">
   <div
-    class="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-linea bg-blanco/90 py-2 pl-4 pr-2 shadow-md backdrop-blur-md sm:pl-5 sm:pr-2.5"
+    class="pointer-events-auto relative mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-linea bg-blanco/90 py-2 pl-3 pr-2 shadow-md backdrop-blur-md min-[360px]:pl-4 sm:gap-3 sm:pl-5 sm:pr-2.5"
   >
-    <a href="/#inicio" class="min-w-0 rounded-full">
-      <Marca claseTexto="text-sm font-bold tracking-tight sm:text-lg" />
+    <a href={enlaceSeccion('#inicio', ruta)} class="min-w-0 rounded-full">
+      <Marca claseTexto="text-xs font-bold tracking-tight min-[360px]:text-sm sm:text-lg" />
     </a>
     <nav aria-label="Principal" class="hidden md:block">
       <ul class="flex items-center gap-8 text-sm font-medium text-gris">
@@ -29,8 +34,59 @@ const enlaces = menu
         }
       </ul>
     </nav>
-    <BotonWhatsApp variante="oscuro" class="min-h-11 shrink-0 px-5 text-sm">
-      Reservar <span aria-hidden="true">↗</span>
-    </BotonWhatsApp>
+    <div class="flex shrink-0 items-center gap-1.5">
+      <BotonWhatsApp variante="oscuro" class="min-h-11 px-3 text-sm min-[360px]:px-4 sm:px-5">
+        Reservar <span aria-hidden="true" class="hidden min-[360px]:inline">↗</span>
+      </BotonWhatsApp>
+
+      <!-- Menú móvil: <details> funciona también sin JavaScript. -->
+      <details data-menu-movil class="group md:hidden">
+        <summary
+          aria-label="Menú"
+          class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-gris/70 bg-blanco [&::-webkit-details-marker]:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="size-5 fill-none stroke-asfalto"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </summary>
+        <nav
+          aria-label="Principal"
+          class="absolute inset-x-0 top-full mt-2 rounded-3xl border border-linea bg-blanco p-2 shadow-lg"
+        >
+          <ul>
+            {
+              enlaces.map(({ texto, href }) => (
+                <li>
+                  <a href={href} class="block rounded-2xl px-4 py-3 font-semibold hover:bg-crema">
+                    {texto}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
+
+<script>
+  // El menú móvil también se cierra con Escape o al tocar fuera.
+  const menu = document.querySelector<HTMLDetailsElement>('details[data-menu-movil]')!;
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+  document.addEventListener('click', (evento) => {
+    if (menu.open && !menu.contains(evento.target as Node)) menu.open = false;
+  });
+</script>

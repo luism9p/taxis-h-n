@@ -64,3 +64,4 @@ Las de la maqueta aprobada:
 - `alt` descriptivo en imágenes informativas, `alt=""` en decorativas.
 - Foco visible siempre (estilo base en `global.css`); no quitar el `outline` sin reemplazo.
 - Respetar `prefers-reduced-motion` en animaciones de movimiento.
+- Enlaces internos: `#seccion` en la portada (`enlaceSeccion` los adapta en otras páginas); la sección destino lleva `id` y `tabindex="-1"`. `scroll-suave.ts` mantiene la dirección sin `#`.

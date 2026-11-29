@@ -3,7 +3,10 @@ import { contacto, mensajesWhatsApp } from '../data/contacto';
 import { destinosPrincipales } from '../data/rutas';
 import { sitio } from '../data/sitio';
 import { enlaceWhatsApp } from '../scripts/cotizacion';
+import { enlaceSeccion } from '../scripts/enlaces';
 import Marca from './Marca.astro';
+
+const enlaceTarifas = enlaceSeccion('#rutas', Astro.url.pathname);
 ---
 
 <footer class="sobre-oscuro bg-asfalto pb-12 pt-16 text-crema">
@@ -22,7 +25,7 @@ import Marca from './Marca.astro';
         {
           destinosPrincipales.map((destino) => (
             <li>
-              <a href="/#rutas" class="inline-block py-1 transition-colors hover:text-crema">
+              <a href={enlaceTarifas} class="inline-block py-1 transition-colors hover:text-crema">
                 {destino}
               </a>
             </li>
