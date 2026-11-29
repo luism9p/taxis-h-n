@@ -1,0 +1,41 @@
+---
+/** Íconos de línea; el script muestra el que corresponde según data-icono. */
+interface Props {
+  activo: string;
+}
+
+const { activo } = Astro.props;
+
+const siluetas = {
+  auto: ['M4 23v-5l9-3 9-7h18l11 7 9 2v6h-5', 'M23 23h18', 'M4 23h7', 'M32 8v8M17 16h33'],
+  camioneta: ['M4 23V9l4-3h35l9 9 8 2v6h-5', 'M23 23h18', 'M4 23h7', 'M8 15h44M20 6v9M33 6v9'],
+  van: ['M3 23V5h42l11 10 5 2v6h-6', 'M23 23h18', 'M3 23h8', 'M8 13h46M21 5v8M36 5v8'],
+  grupo: ['M3 17V4h24l8 7v6M3 17h4M15 17h6', 'M27 27V14h24l8 7v6h-4M27 27h4M39 27h6'],
+};
+const ruedas = {
+  auto: [[17, 23], [47, 23]],
+  camioneta: [[17, 23], [47, 23]],
+  van: [[17, 23], [47, 23]],
+  grupo: [[11, 17], [25, 17], [35, 27], [49, 27]],
+};
+---
+
+{
+  Object.entries(siluetas).map(([id, trazos]) => (
+    <span data-icono={id} hidden={id !== activo} class="shrink-0">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 64 32"
+        class="h-8 w-16 fill-none stroke-asfalto"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        {trazos.map((d) => <path d={d} />)}
+        {ruedas[id as keyof typeof ruedas].map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r={id === 'grupo' ? 3.5 : 5} />
+        ))}
+      </svg>
+    </span>
+  ))
+}

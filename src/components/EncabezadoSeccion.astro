@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** id del título, para el aria-labelledby de la sección. */
+  id: string;
+  sobretitulo: string;
+  titulo: string;
+  texto: string;
+  centrado?: boolean;
+}
+
+const { id, sobretitulo, titulo, texto, centrado = false } = Astro.props;
+---
+
+<div class:list={['mb-10 space-y-2 sm:mb-12', centrado ? 'mx-auto max-w-xl text-center' : 'max-w-3xl']}>
+  <p class="text-xs font-bold uppercase tracking-widest text-gris">{sobretitulo}</p>
+  <h2
+    id={id}
+    class:list={['text-3xl font-extrabold tracking-tight', centrado ? 'sm:text-4xl' : 'sm:text-5xl']}
+  >
+    {titulo}
+  </h2>
+  <p class="pt-1 text-sm text-gris sm:text-base">{texto}</p>
+</div>

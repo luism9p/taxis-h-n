@@ -1,0 +1,33 @@
+---
+import {
+  conductoresVisibles,
+  notaGrupos,
+  tituloConductores,
+  unSoloChofer,
+} from '../data/conductores';
+import EncabezadoSeccion from './EncabezadoSeccion.astro';
+import TarjetaConductor from './TarjetaConductor.astro';
+---
+
+{
+  conductoresVisibles.length > 0 && (
+    <section
+      id="conductores"
+      aria-labelledby="titulo-conductores"
+      class:list={['mx-auto px-4 py-16 sm:px-6 sm:py-24', unSoloChofer ? 'max-w-5xl' : 'max-w-6xl']}
+    >
+      <EncabezadoSeccion
+        id="titulo-conductores"
+        sobretitulo="Gente del Norte"
+        titulo={tituloConductores}
+        texto="Detrás de cada traslado hay un chofer de Tumbes que conoce a fondo sus pistas y cuida tu tranquilidad."
+      />
+      <ul class:list={['grid gap-8 lg:gap-10', !unSoloChofer && 'md:grid-cols-2']}>
+        {conductoresVisibles.map((conductor) => (
+          <TarjetaConductor conductor={conductor} unica={unSoloChofer} />
+        ))}
+      </ul>
+      {unSoloChofer && <p class="mt-6 text-center text-base font-semibold sm:text-lg">{notaGrupos}</p>}
+    </section>
+  )
+}

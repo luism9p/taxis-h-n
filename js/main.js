@@ -1,5 +1,5 @@
 (function(){
-  var WHATSAPP_NUMBER = '51904767959';
+  var WHATSAPP_NUMBER = '51943382571';
 
   function openWhatsApp(text){
     window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text), '_blank');

@@ -1,0 +1,75 @@
+---
+/** Vehículo recomendado, precio de la ruta y las otras opciones. */
+import { viajeInicial } from '../data/rutas';
+import { grupoInicial, vehiculos } from '../data/vehiculos';
+import { buscarPrecio, capacidadTexto, cotizar, tituloRecomendacion } from '../scripts/cotizacion';
+import IconoVehiculo from './IconoVehiculo.astro';
+import Precio from './Precio.astro';
+
+interface Props {
+  /** Prefijo único para los name. */
+  prefijo: string;
+  /** Ícono arriba, para columnas angostas. */
+  vertical?: boolean;
+  clasePrecio?: string;
+  class?: string;
+}
+
+const { prefijo, vertical = false, clasePrecio = 'text-2xl', class: clase } = Astro.props;
+const viaje = { ...viajeInicial, ...grupoInicial, fecha: '' };
+const { recomendado, elegido, precio } = cotizar(viaje);
+---
+
+<div class:list={['rounded-2xl border border-linea bg-blanco p-3', clase]}>
+  <div
+    aria-live="polite"
+    aria-atomic="true"
+    class:list={['flex gap-3', vertical ? 'flex-col items-start' : 'items-center']}
+  >
+    <IconoVehiculo activo={elegido?.id ?? 'grupo'} />
+    <div class="min-w-0 space-y-1">
+      <p data-titulo class="text-xs font-bold leading-snug">
+        {tituloRecomendacion(recomendado, viaje.equipaje)}
+      </p>
+      <p data-eleccion hidden class="text-xs font-semibold text-gris"></p>
+      <output class="block">
+        <Precio precio={precio} dinamico class={clasePrecio} />
+      </output>
+    </div>
+  </div>
+
+  <details data-opciones hidden={!recomendado}>
+    <summary class="inline-flex min-h-8 cursor-pointer items-center text-xs font-semibold text-pacifico underline underline-offset-4">
+      Ver otras opciones
+    </summary>
+    <fieldset class="mt-1 space-y-1.5">
+      <legend class="sr-only">Elige el vehículo que prefieres</legend>
+      {
+        vehiculos.map((vehiculo) => (
+          <label class="block cursor-pointer has-disabled:cursor-not-allowed">
+            <input
+              type="radio"
+              name={`${prefijo}-preferido`}
+              value={vehiculo.id}
+              data-preferido
+              checked={vehiculo === elegido}
+              disabled={grupoInicial.pasajeros > vehiculo.capacidad[grupoInicial.equipaje]}
+              class="peer sr-only"
+            />
+            <span class="flex items-center justify-between gap-3 rounded-xl border border-gris/70 px-3 py-1.5 peer-checked:border-asfalto peer-checked:bg-asfalto peer-checked:text-blanco peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pacifico peer-disabled:border-dashed peer-disabled:text-gris">
+              <span class="min-w-0">
+                <span class="block text-sm font-bold">{vehiculo.corto}</span>
+                <span data-capacidad class="block text-[0.6875rem] leading-tight">
+                  {capacidadTexto(vehiculo, grupoInicial.equipaje)}
+                </span>
+              </span>
+              <span data-precio-opcion class="shrink-0 text-sm font-extrabold">
+                {buscarPrecio(viaje.origen, viaje.destino, vehiculo.id) ?? 'A cotizar'}
+              </span>
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+  </details>
+</div>

@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import { contacto } from '../data/contacto';
+import { imagenRedes } from '../data/fotos';
+import { sitio } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+// WhatsApp y las redes necesitan la dirección completa: sale de `site` en astro.config.mjs.
+const urlImagen = Astro.site ? new URL(imagenRedes.src, Astro.site).href : imagenRedes.src;
+const urlPagina = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+
+// Datos estructurados para buscadores: solo información confirmada.
+const datosNegocio = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  telephone: `+${contacto.whatsapp}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Tumbes', addressCountry: 'PE' },
+  areaServed: 'Norte del Perú',
+  ...(urlPagina && { url: urlPagina, image: urlImagen }),
+}).replace(/</g, String.fromCharCode(92) + 'u003c'); // evita cerrar la etiqueta <script>
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#141414" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {urlPagina && <meta property="og:url" content={urlPagina} />}
+    <meta property="og:image" content={urlImagen} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(imagenRedes.ancho)} />
+    <meta property="og:image:height" content={String(imagenRedes.alto)} />
+    <meta property="og:image:alt" content={imagenRedes.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={datosNegocio} />
+    <link rel="icon" type="image/png" href="/logo/logo-tiburon.png" />
+  </head>
+  <body class="antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-asfalto focus:px-5 focus:py-3 focus:text-crema"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import { sitio } from '../data/sitio';
+
+interface Props {
+  /** Logo blanco, para fondos oscuros. */
+  claro?: boolean;
+  claseLogo?: string;
+  claseTexto?: string;
+  /** Texto que va después del nombre. */
+  sufijo?: string;
+}
+
+const { claro = false, claseLogo = 'size-8', claseTexto, sufijo } = Astro.props;
+---
+
+<span class="flex items-center gap-2 sm:gap-3">
+  <img
+    src={claro ? '/logo/logo-tiburon-blanco.png' : '/logo/logo-tiburon.png'}
+    alt=""
+    width="40"
+    height="40"
+    class:list={['shrink-0 object-contain', claseLogo]}
+  />
+  <span class:list={['leading-tight', claseTexto]}>
+    {sitio.nombre}{sufijo && ` · ${sufijo}`}
+  </span>
+</span>

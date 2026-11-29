@@ -1,0 +1,151 @@
+/* Tailwind solo escanea src/: así ignora referencia/ y el sitio estático anterior. */
+@import "tailwindcss" source("../");
+
+@theme {
+  /* Solo existe la paleta del proyecto: se eliminan los colores por defecto. */
+  --color-*: initial;
+  --color-asfalto: #141414;
+  --color-crema: #fbf8f2;
+  --color-arena: #efe4cf;
+  --color-amarillo: #f5b700; /* solo botón principal y precios, con texto asfalto */
+  --color-pacifico: #0b5c8c;
+  --color-gris: #5b564d;
+  --color-linea: #ddd5c6;
+  --color-blanco: #ffffff; /* tarjetas y texto sobre foto o fondos oscuros */
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    /* Deja libre el menú flotante al saltar a una sección. */
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-crema);
+    color: var(--color-asfalto);
+    font-family: var(--font-sans);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-pacifico);
+    outline-offset: 3px;
+  }
+
+  /* El azul no contrasta lo suficiente sobre foto oscura, asfalto ni azul. */
+  .sobre-oscuro :focus-visible {
+    outline-color: var(--color-crema);
+  }
+}
+
+@layer components {
+  /* Velo suave en la parte baja de la portada. */
+  .hero-velo {
+    background-image: linear-gradient(to top, rgb(20 20 20 / 0.35), transparent 30%);
+  }
+
+  /* En móvil el texto ocupa todo el ancho: se oscurece solo detrás de él. */
+  @media (max-width: 63.999rem) {
+    .hero-sombra::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -8rem -1rem -5rem;
+      background-image: linear-gradient(
+        to bottom,
+        rgb(20 20 20 / 0.6),
+        rgb(20 20 20 / 0.55) calc(100% - 5rem),
+        transparent
+      );
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.999rem) {
+    .hero-sombra::before {
+      inset-inline: -1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-velo {
+      /*
+       * Degradado desde la izquierda. El punto medio mantiene el párrafo en contraste AA
+       * sobre el cielo claro y se corre con el texto en pantallas muy anchas; el final
+       * es gradual para que no se note una franja en el cielo.
+       */
+      background-image:
+        linear-gradient(
+          to right,
+          rgb(20 20 20 / 0.65),
+          rgb(20 20 20 / 0.5) max(35%, 50% - 9rem),
+          rgb(20 20 20 / 0.22) 52%,
+          rgb(20 20 20 / 0.07) 60%,
+          transparent 68%
+        ),
+        linear-gradient(to top, rgb(20 20 20 / 0.35), transparent 30%);
+    }
+
+    /*
+     * Deja libre la franja derecha donde está la camioneta de hero-carretera.jpg
+     * (entre el 78 % y el 88 % del ancho). Si cambias esa foto, revisa este margen.
+     */
+    .hero-rejilla {
+      padding-right: calc(1.5rem + max(0px, 21.5vw - max(0px, (100vw - 80rem) / 2)));
+    }
+  }
+
+  /* Tarifario: se resalta solo la columna del vehículo elegido. */
+  .tarifario:has(input[value="auto"]:checked) [data-col="auto"],
+  .tarifario:has(input[value="camioneta"]:checked) [data-col="camioneta"],
+  .tarifario:has(input[value="van"]:checked) [data-col="van"] {
+    background-color: var(--color-amarillo);
+    color: var(--color-asfalto);
+    font-weight: 800;
+  }
+
+  /* En móvil solo se ve esa columna. */
+  @media (max-width: 39.999rem) {
+    .tarifario:has(input[value="auto"]:checked) [data-col]:not([data-col="auto"]),
+    .tarifario:has(input[value="camioneta"]:checked) [data-col]:not([data-col="camioneta"]),
+    .tarifario:has(input[value="van"]:checked) [data-col]:not([data-col="van"]) {
+      display: none;
+    }
+  }
+
+  /* 16px en móvil para que iOS no haga zoom al tocar el campo. */
+  .campo {
+    @apply min-h-12 w-full rounded-2xl border border-gris/70 bg-crema px-3 text-base font-medium text-asfalto sm:text-sm;
+  }
+
+  /* Menos margen para que la fecha entre completa en columnas angostas. */
+  .campo[type="date"] {
+    padding-inline: 0.5rem;
+  }
+
+  /* Contador de pasajeros: los botones − y + reemplazan las flechas del navegador. */
+  .contador {
+    appearance: textfield;
+  }
+
+  .contador::-webkit-inner-spin-button,
+  .contador::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  .campo-boleto {
+    @apply min-h-11 w-full border-b border-gris/70 bg-blanco text-base font-semibold text-asfalto;
+  }
+}

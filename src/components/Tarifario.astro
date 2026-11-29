@@ -1,0 +1,185 @@
+---
+import { mensajesWhatsApp } from '../data/contacto';
+import { origenes } from '../data/rutas';
+import { rangoPersonas, vehiculos } from '../data/vehiculos';
+import { enlaceWhatsApp, formatearPrecio } from '../scripts/cotizacion';
+---
+
+<!-- La columna resaltada sale del vehículo marcado (ver .tarifario en global.css). -->
+<div class="tarifario space-y-4">
+  <div
+    role="tablist"
+    aria-label="Aeropuerto de partida"
+    class="grid grid-cols-2 gap-1 rounded-3xl border border-linea bg-blanco p-1 sm:rounded-full"
+  >
+    {
+      origenes.map((origen, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`pestana-${origen.id}`}
+          aria-controls={`panel-${origen.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="min-h-12 rounded-3xl px-3 py-2 text-sm font-semibold leading-tight text-gris transition-colors aria-selected:bg-asfalto aria-selected:text-blanco sm:rounded-full"
+        >
+          {origen.pestana}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <fieldset>
+      <legend class="mb-1 pl-1 text-xs font-semibold text-gris">Vehículo</legend>
+      <div class="flex gap-1 rounded-2xl border border-linea bg-blanco p-1">
+        {
+          vehiculos.map(({ id, corto }) => (
+            <label class="flex-1 cursor-pointer">
+              <input
+                type="radio"
+                name="vehiculo-tarifario"
+                value={id}
+                checked={id === vehiculos[0].id}
+                class="peer sr-only"
+              />
+              <span class="flex min-h-10 items-center justify-center rounded-xl px-3 text-sm font-semibold text-gris peer-checked:bg-asfalto peer-checked:text-blanco peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pacifico">
+                {corto}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div class="space-y-1 sm:w-56">
+      <label for="buscar-destino" class="block pl-1 text-xs font-semibold text-gris">
+        Buscar destino
+      </label>
+      <input type="search" id="buscar-destino" autocomplete="off" placeholder="Ej.: Máncora" class="campo bg-blanco" />
+    </div>
+  </div>
+
+  <p class="rounded-2xl bg-arena/60 px-4 py-3 text-sm">
+    <span class="font-semibold">¿No sabes cuál elegir?</span>
+    <a href="#cotizador" class="text-pacifico underline underline-offset-4">Dinos cuántos viajan</a>
+    y te recomendamos el vehículo.
+  </p>
+
+  {
+    origenes.map((origen) => (
+      <div
+        role="tabpanel"
+        id={`panel-${origen.id}`}
+        aria-labelledby={`pestana-${origen.id}`}
+        tabindex="0"
+        class="overflow-hidden rounded-3xl border border-linea bg-blanco"
+      >
+        <table class="w-full border-collapse text-sm">
+          <caption class="sr-only">
+            Tarifas en soles desde el {origen.nombre}, por vehículo completo y por tramo
+          </caption>
+          <thead>
+            <tr class="border-b border-linea align-bottom text-xs text-gris">
+              <th scope="col" class="px-4 py-3 text-left font-bold uppercase tracking-wider sm:px-5">
+                Destino
+              </th>
+              {vehiculos.map(({ id, corto }) => (
+                <th scope="col" data-col={id} class="w-32 px-3 py-3 text-right font-bold sm:w-28">
+                  {corto} · <span class="block whitespace-nowrap font-semibold">{rangoPersonas(id)}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {origen.tarifas.map((tarifa) => (
+              <tr data-destino={tarifa.destino} class="border-b border-linea last:border-b-0">
+                <th scope="row" class="px-4 py-3 text-left font-semibold leading-snug sm:px-5">
+                  {tarifa.destino}
+                </th>
+                {vehiculos.map(({ id }) => {
+                  const monto = tarifa[id];
+                  return (
+                    <td data-col={id} class="whitespace-nowrap px-3 py-3 text-right tabular-nums">
+                      {monto === undefined ? 'A cotizar' : formatearPrecio(monto)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p data-sin-resultados hidden class="px-5 py-6 text-sm text-gris">
+          No hay destinos con ese nombre desde este aeropuerto. Revisa la otra pestaña o escríbenos.
+        </p>
+      </div>
+    ))
+  }
+
+  <p data-conteo aria-live="polite" class="sr-only"></p>
+
+  <p class="px-1 text-sm text-gris">
+    Precios por vehículo completo y por tramo. ¿Tu destino no está?
+    <a
+      href={enlaceWhatsApp(mensajesWhatsApp.otroDestino)}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-semibold text-pacifico underline underline-offset-4">Escríbenos</a
+    >
+    y te cotizamos.
+  </p>
+</div>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('.tarifario')!;
+  const pestanas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const paneles = [...raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  const buscador = raiz.querySelector<HTMLInputElement>('#buscar-destino')!;
+  const conteo = raiz.querySelector<HTMLElement>('[data-conteo]')!;
+
+  // Compara sin tildes ni mayúsculas: "mancora" encuentra "Máncora".
+  const simplificar = (texto: string) =>
+    texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+  const filtrar = () => {
+    const buscado = simplificar(buscador.value);
+    paneles.forEach((panel) => {
+      const filas = [...panel.querySelectorAll<HTMLTableRowElement>('tr[data-destino]')];
+      filas.forEach((fila) => (fila.hidden = !simplificar(fila.dataset.destino!).includes(buscado)));
+      const visibles = filas.filter((fila) => !fila.hidden).length;
+      panel.querySelector('table')!.hidden = visibles === 0;
+      panel.querySelector<HTMLElement>('[data-sin-resultados]')!.hidden = visibles > 0;
+      if (!panel.hidden) conteo.textContent = buscado ? `Destinos encontrados: ${visibles}` : '';
+    });
+  };
+
+  const elegir = (elegida: HTMLButtonElement) => {
+    pestanas.forEach((pestana, i) => {
+      const activa = pestana === elegida;
+      pestana.setAttribute('aria-selected', String(activa));
+      pestana.tabIndex = activa ? 0 : -1;
+      paneles[i].hidden = !activa;
+    });
+    filtrar();
+  };
+
+  pestanas.forEach((pestana, i) => {
+    pestana.addEventListener('click', () => elegir(pestana));
+    pestana.addEventListener('keydown', (evento) => {
+      const ultima = pestanas.length - 1;
+      const destino = {
+        ArrowRight: i === ultima ? 0 : i + 1,
+        ArrowLeft: i === 0 ? ultima : i - 1,
+        Home: 0,
+        End: ultima,
+      }[evento.key];
+      if (destino === undefined) return;
+      evento.preventDefault();
+      pestanas[destino].focus();
+      elegir(pestanas[destino]);
+    });
+  });
+
+  buscador.addEventListener('input', filtrar);
+  // Sin JavaScript se ven las dos tablas; con él, solo la pestaña activa.
+  elegir(pestanas[0]);
+</script>

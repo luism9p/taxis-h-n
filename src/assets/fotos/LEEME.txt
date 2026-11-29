@@ -1,0 +1,10 @@
+Fotos Hermanos del Norte -> copiar en taxis/public/fotos/
+
+hero-carretera      Hero principal (carretera serpenteante, camioneta pequeña a la derecha, espacio a la izquierda para texto)
+punta-sal           Foto vertical del destino destacado en el tarifario
+flota-rush          Toyota Rush roja estacionada (sección flota / vehículo)
+costa-norte         Paisaje con algarrobo (fondo para cierre, frontera/Piura o redes)
+carretera-atardecer Rush en carretera con el sol (alternativa de hero o bloque de flota)
+og-image            Imagen para compartir en WhatsApp/redes (1200x630)
+
+Cada foto viene en .jpg y .webp. Imágenes generadas con IA: reemplazar por fotos reales cuando el cliente las tenga.

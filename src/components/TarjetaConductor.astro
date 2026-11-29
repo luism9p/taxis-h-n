@@ -1,0 +1,66 @@
+---
+import { Picture } from 'astro:assets';
+import { mensajesWhatsApp } from '../data/contacto';
+import type { Conductor } from '../data/conductores';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+
+interface Props {
+  conductor: Conductor;
+  /** Retrato grande a un lado y datos al otro, para cuando es el único. */
+  unica?: boolean;
+}
+
+const { conductor, unica = false } = Astro.props;
+const { nombre, cargo, vehiculo, aniosDeRuta, frase, foto, fotoAlt } = conductor;
+const primerNombre = nombre?.split(' ')[0];
+const oficio = [cargo, vehiculo].filter(Boolean).join(' · ');
+---
+
+<li
+  class:list={[
+    'grid items-center rounded-3xl border border-linea bg-blanco shadow-sm',
+    unica ? 'gap-6 p-4 sm:p-6 md:grid-cols-2 md:gap-10' : 'gap-6 p-6 sm:grid-cols-2 sm:p-8',
+  ]}
+>
+  <div class="aspect-4/5 w-full overflow-hidden rounded-3xl bg-arena">
+    {
+      foto && (
+        <Picture
+          src={foto}
+          alt={fotoAlt ?? `Retrato de ${nombre}`}
+          formats={['avif', 'webp']}
+          widths={[360, 480, 640, 900]}
+          sizes="(min-width: 1024px) 470px, (min-width: 768px) 45vw, 100vw"
+          pictureAttributes={{ class: 'block size-full' }}
+          class="size-full object-cover object-top"
+        />
+      )
+    }
+  </div>
+  <div class:list={['space-y-3', unica && 'px-2 pb-2 md:space-y-5 md:px-0 md:pb-0 md:pr-4']}>
+    <h3 class:list={['font-bold', unica ? 'text-3xl font-extrabold tracking-tight sm:text-4xl' : 'text-2xl']}>
+      {nombre ?? 'Nombre pendiente'}
+    </h3>
+    {
+      oficio && (
+        <p class="text-xs font-semibold uppercase tracking-wider text-gris sm:text-sm">{oficio}</p>
+      )
+    }
+    {aniosDeRuta && <p class="text-sm text-gris">{aniosDeRuta} años de ruta en el norte</p>}
+    <p class:list={['leading-relaxed text-gris', unica ? 'text-base sm:text-lg' : 'text-sm']}>
+      {frase ? `“${frase}”` : 'Frase pendiente.'}
+    </p>
+    {
+      primerNombre && (
+        <BotonWhatsApp
+          variante="oscuro"
+          icono
+          mensaje={mensajesWhatsApp.chofer(primerNombre)}
+          class="min-h-12 w-full px-6 py-3 text-sm sm:w-auto"
+        >
+          Escribir a {primerNombre} por WhatsApp
+        </BotonWhatsApp>
+      )
+    }
+  </div>
+</li>
