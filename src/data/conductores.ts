@@ -30,9 +30,10 @@ export const conductores: Conductor[] = [
     foto: belices,
     fotoAlt:
       'Belices Portocarrero, chofer privado, junto a su Toyota Rush roja en el aeropuerto de Tumbes',
-    // TODO: confirmar con cliente los años de experiencia y la frase.
+    // TODO: confirmar con cliente (Belices) que aprueba esta frase, redactada para la web.
+    frase: 'Tú disfruta el paisaje; del camino me encargo yo.',
+    // TODO: confirmar con cliente los años de experiencia.
     // aniosDeRuta: 0,
-    // frase: '',
   },
   {
     visible: false,

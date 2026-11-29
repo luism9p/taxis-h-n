@@ -32,7 +32,7 @@ El texto `alt` del retrato y la foto que se usa se cambian en `src/data/conducto
 ## Antes de publicar
 
 - [ ] Confirmar con el cliente todo lo marcado con `TODO: confirmar con cliente` en `src/data/` (ubicación, conductores, promesas y fotos).
-- [ ] Completar la frase y los años de Belices en `src/data/conductores.ts` (mientras falte, la página dice "Frase pendiente") o poner `mostrarConductores = false`.
+- [ ] Confirmar con Belices la frase de su tarjeta (se redactó para la web) y completar sus años de experiencia en `src/data/conductores.ts`.
 - [ ] Activar en `src/data/sitio.ts` solo las promesas que el cliente confirme.
 - [ ] Reemplazar las imágenes de IA por fotos reales.
 - [ ] Poner el dominio en `site` dentro de `astro.config.mjs`, para la imagen al compartir.
