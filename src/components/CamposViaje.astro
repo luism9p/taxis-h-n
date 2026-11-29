@@ -1,6 +1,6 @@
 ---
 /** Campos que comparten el cotizador de la portada y el boleto. */
-import { origenes, viajeInicial } from '../data/rutas';
+import { origenes, viajeInicial, type OrigenId } from '../data/rutas';
 import { equipajes, grupoInicial, pasajerosLimite } from '../data/vehiculos';
 import { destinosDe } from '../scripts/cotizacion';
 
@@ -13,9 +13,18 @@ interface Props {
   claseAncho?: string;
   /** Clases extra solo para el equipaje. */
   claseEquipaje?: string;
+  /** Ruta preseleccionada. */
+  viaje?: { origen: OrigenId; destino: string };
 }
 
-const { prefijo, claseEtiqueta, claseControl, claseAncho, claseEquipaje = claseAncho } = Astro.props;
+const {
+  prefijo,
+  claseEtiqueta,
+  claseControl,
+  claseAncho,
+  claseEquipaje = claseAncho,
+  viaje = viajeInicial,
+} = Astro.props;
 const opcionesOrigen = [
   ...origenes.map(({ id, nombre }) => ({ id, nombre })),
   { id: 'otro', nombre: 'Otro' },
@@ -29,7 +38,7 @@ const botonPaso =
   <select id={`${prefijo}-origen`} data-campo="origen" class={claseControl}>
     {
       opcionesOrigen.map(({ id, nombre }) => (
-        <option value={id} selected={id === viajeInicial.origen}>
+        <option value={id} selected={id === viaje.origen}>
           {nombre}
         </option>
       ))
@@ -40,8 +49,8 @@ const botonPaso =
   <label for={`${prefijo}-destino`} class={claseEtiqueta}>Destino</label>
   <select id={`${prefijo}-destino`} data-campo="destino" class={claseControl}>
     {
-      destinosDe(viajeInicial.origen).map((nombre) => (
-        <option value={nombre} selected={nombre === viajeInicial.destino}>
+      destinosDe(viaje.origen).map((nombre) => (
+        <option value={nombre} selected={nombre === viaje.destino}>
           {nombre}
         </option>
       ))

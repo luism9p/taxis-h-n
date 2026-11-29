@@ -1,15 +1,30 @@
+/** Este archivo no importa nada: astro.config.mjs lee el dominio desde aquí. */
 export const sitio = {
   nombre: 'Hermanos del Norte',
-  titulo: 'Hermanos del Norte | Taxi turístico en Tumbes y el norte del Perú',
+  /** Dominio final. Es el único lugar donde se escribe. */
+  url: 'https://www.hermanosdelnorte.com',
+  /** Título y descripción de la portada. */
+  titulo: 'Taxi en Tumbes y Talara | Traslados al aeropuerto y playas | Hermanos del Norte',
   descripcion:
-    'Traslados en autos, camionetas y vans con chofer desde los aeropuertos de Tumbes y Talara a cualquier playa o ciudad del norte del Perú, con precio fijo.',
+    'Taxi turístico en el aeropuerto de Tumbes y Talara a Máncora, Punta Sal y Zorritos. Autos, camionetas y vans con chofer y precio fijo.',
+};
+
+/** Datos del negocio para buscadores (JSON-LD). */
+export const negocio = {
+  ciudad: 'Tumbes',
+  region: 'Tumbes',
+  pais: 'PE',
+  zonas: ['Tumbes', 'Talara', 'Máncora', 'Punta Sal', 'Zorritos', 'Piura'],
+  logo: '/apple-touch-icon.png',
+  // TODO: confirmar con cliente si atiende las 24 horas, todos los días. Solo entonces activa:
+  // horario: 'Mo-Su 00:00-23:59',
 };
 
 export const menu = [
-  { texto: 'Inicio', href: '#inicio' },
-  { texto: 'Tarifas', href: '#rutas' },
-  { texto: 'Boleto digital', href: '#cotizador' },
-  { texto: 'Conductores', href: '#conductores' },
+  { texto: 'Inicio', href: '/#inicio' },
+  { texto: 'Tarifas', href: '/#rutas' },
+  { texto: 'Boleto digital', href: '/#cotizador' },
+  { texto: 'Conductores', href: '/#conductores' },
 ];
 
 export const beneficios = [

@@ -18,7 +18,8 @@ Landing de un servicio de taxi turístico con base en Tumbes que cubre todo el n
 - `referencia/` — maqueta aprobada: `stitch-desktop.html` y `stitch-desktop.png` (diseño «Estilo Editorial Depurado» de Stitch). Solo lectura; no borrar. Es guía de diseño: si sus colores o textos chocan con este archivo, manda este archivo.
 - `public/logo/`, `public/fotos/` — logos y archivos que necesitan dirección fija (`og-image.jpg`). No borrar.
 - `src/assets/fotos/` — fotos de la página; se muestran con `<Picture>` o `<Image>` de `astro:assets`, siempre con `alt` descriptivo.
-- `src/data/` — datos editables: `contacto.ts`, `rutas.ts` (única fuente de precios), `vehiculos.ts` (capacidades y recomendación), `conductores.ts`, `sitio.ts`, `fotos.ts`.
+- `src/data/` — datos editables: `contacto.ts`, `rutas.ts` (única fuente de precios), `vehiculos.ts` (capacidades y recomendación), `conductores.ts`, `sitio.ts` (incluye el dominio, en un solo lugar), `fotos.ts`, `textos-rutas.ts`.
+- `src/pages/taxi/[slug].astro` — una página por ruta. Un solo `<h1>` por página; enlaces internos sin barra final.
 - `src/components/`, `src/layouts/Base.astro` — una sección o pieza por componente.
 - `src/scripts/cotizacion.ts` — precios y mensajes de WhatsApp; lo usan los componentes y el navegador.
 - Datos sin confirmar llevan `// TODO: confirmar con cliente`. La lista de fotos pendientes está en `README.md`.

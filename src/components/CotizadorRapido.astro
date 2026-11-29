@@ -1,7 +1,15 @@
 ---
 import { contacto, mensajesWhatsApp } from '../data/contacto';
+import type { OrigenId } from '../data/rutas';
 import CamposViaje from './CamposViaje.astro';
 import Recomendacion from './Recomendacion.astro';
+
+interface Props {
+  /** Ruta preseleccionada; sin ella usa la de la portada. */
+  viaje?: { origen: OrigenId; destino: string };
+}
+
+const { viaje } = Astro.props;
 ---
 
 <div class="w-full max-w-md rounded-3xl bg-blanco p-5 text-asfalto shadow-2xl sm:p-8 lg:p-5">
@@ -19,11 +27,12 @@ import Recomendacion from './Recomendacion.astro';
     <input type="hidden" name="text" value={mensajesWhatsApp.reservar} />
     <CamposViaje
       prefijo="rapido"
+      viaje={viaje}
       claseEtiqueta="block pl-1 text-xs font-semibold text-gris"
       claseControl="campo lg:min-h-10"
       claseAncho="min-[400px]:col-span-2"
     />
-    <Recomendacion prefijo="rapido" class="bg-arena/60 min-[400px]:col-span-2 lg:p-2.5" />
+    <Recomendacion prefijo="rapido" ruta={viaje} class="bg-arena/60 min-[400px]:col-span-2 lg:p-2.5" />
     <button
       type="submit"
       class="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-asfalto px-5 text-sm font-semibold text-blanco shadow-md transition hover:bg-asfalto/85 min-[400px]:col-span-2 lg:min-h-11"

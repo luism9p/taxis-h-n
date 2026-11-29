@@ -63,6 +63,7 @@ const desdeAeropuertoTalara: Tarifa[] = [
 export const origenes = [
   {
     id: 'tumbes',
+    ciudad: 'Tumbes',
     nombre: 'Aeropuerto de Tumbes',
     nombreCompleto: 'Aeropuerto de Tumbes (TBP)',
     pestana: 'Desde aeropuerto de Tumbes',
@@ -70,6 +71,7 @@ export const origenes = [
   },
   {
     id: 'talara',
+    ciudad: 'Talara',
     nombre: 'Aeropuerto de Talara',
     nombreCompleto: 'Aeropuerto de Talara (TYL)',
     pestana: 'Desde aeropuerto de Talara',

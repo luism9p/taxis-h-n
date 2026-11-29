@@ -1,6 +1,6 @@
 ---
 /** Vehículo recomendado, precio de la ruta y las otras opciones. */
-import { viajeInicial } from '../data/rutas';
+import { viajeInicial, type OrigenId } from '../data/rutas';
 import { grupoInicial, vehiculos } from '../data/vehiculos';
 import { buscarPrecio, capacidadTexto, cotizar, tituloRecomendacion } from '../scripts/cotizacion';
 import IconoVehiculo from './IconoVehiculo.astro';
@@ -13,10 +13,18 @@ interface Props {
   vertical?: boolean;
   clasePrecio?: string;
   class?: string;
+  /** Ruta preseleccionada. */
+  ruta?: { origen: OrigenId; destino: string };
 }
 
-const { prefijo, vertical = false, clasePrecio = 'text-2xl', class: clase } = Astro.props;
-const viaje = { ...viajeInicial, ...grupoInicial, fecha: '' };
+const {
+  prefijo,
+  vertical = false,
+  clasePrecio = 'text-2xl',
+  class: clase,
+  ruta = viajeInicial,
+} = Astro.props;
+const viaje = { origen: ruta.origen, destino: ruta.destino, ...grupoInicial, fecha: '' };
 const { recomendado, elegido, precio } = cotizar(viaje);
 ---
 
