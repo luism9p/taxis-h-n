@@ -1,8 +1,9 @@
 /** Este archivo no importa nada: astro.config.mjs lee el dominio desde aquí. */
 export const sitio = {
   nombre: 'Hermanos del Norte',
-  /** Dominio final. Es el único lugar donde se escribe. */
-  url: 'https://www.hermanosdelnorte.com',
+  /** Dirección del sitio. Es el único lugar donde se escribe. */
+  // Provisional mientras se conecta el dominio final: https://www.hermanosdelnorte.com
+  url: 'https://taxis-h-n.vercel.app',
   /** Título y descripción de la portada. */
   titulo: 'Taxi en Tumbes y Talara | Traslados al aeropuerto y playas | Hermanos del Norte',
   descripcion:
