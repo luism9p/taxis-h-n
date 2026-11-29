@@ -35,8 +35,8 @@ El texto `alt` del retrato y la foto que se usa se cambian en `src/data/conducto
 - [ ] Confirmar con Belices la frase de su tarjeta (se redactó para la web) y completar sus años de experiencia en `src/data/conductores.ts`.
 - [ ] Activar en `src/data/sitio.ts` solo las promesas que el cliente confirme.
 - [ ] Reemplazar las imágenes de IA por fotos reales.
-- [ ] Conectar el dominio en el hosting y comprobar que responde antes de publicar los cambios de SEO.
-- [ ] Confirmar la atención 24/7 y, solo entonces, activar `openingHours` en `src/layouts/Base.astro` y `horario` en `sitio.ts`.
+- [x] Conectar el dominio en el hosting y comprobar que responde antes de publicar los cambios de SEO.
+- [x] Confirmar la atención 24/7 y activar el horario para buscadores (`horario` en `src/data/sitio.ts`).
 
 ## Dónde se edita cada cosa
 

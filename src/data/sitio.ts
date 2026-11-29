@@ -16,8 +16,8 @@ export const negocio = {
   pais: 'PE',
   zonas: ['Tumbes', 'Talara', 'Máncora', 'Punta Sal', 'Zorritos', 'Piura'],
   logo: '/apple-touch-icon.png',
-  // TODO: confirmar con cliente si atiende las 24 horas, todos los días. Solo entonces activa:
-  // horario: 'Mo-Su 00:00-23:59',
+  /** Confirmado: atiende las 24 horas, todos los días. */
+  horario: 'Mo-Su 00:00-23:59',
 };
 
 export const menu = [
