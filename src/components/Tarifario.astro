@@ -3,6 +3,7 @@ import { mensajesWhatsApp } from '../data/contacto';
 import { origenes } from '../data/rutas';
 import { rangoPersonas, vehiculos } from '../data/vehiculos';
 import { enlaceWhatsApp, formatearPrecio } from '../scripts/cotizacion';
+import { enlaceRuta } from '../scripts/paginas';
 ---
 
 <!-- La columna resaltada sale del vehículo marcado (ver .tarifario en global.css). -->
@@ -93,8 +94,13 @@ import { enlaceWhatsApp, formatearPrecio } from '../scripts/cotizacion';
           <tbody>
             {origen.tarifas.map((tarifa) => (
               <tr data-destino={tarifa.destino} class="border-b border-linea last:border-b-0">
-                <th scope="row" class="px-4 py-3 text-left font-semibold leading-snug sm:px-5">
-                  {tarifa.destino}
+                <th scope="row" class="px-4 py-1 text-left font-semibold leading-snug sm:px-5">
+                  <a
+                    href={enlaceRuta(origen.id, tarifa.destino)}
+                    class="inline-block py-2 text-pacifico underline decoration-linea underline-offset-4 hover:decoration-pacifico"
+                  >
+                    {tarifa.destino}
+                  </a>
                 </th>
                 {vehiculos.map(({ id }) => {
                   const monto = tarifa[id];

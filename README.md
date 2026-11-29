@@ -35,7 +35,8 @@ El texto `alt` del retrato y la foto que se usa se cambian en `src/data/conducto
 - [ ] Confirmar con Belices la frase de su tarjeta (se redactó para la web) y completar sus años de experiencia en `src/data/conductores.ts`.
 - [ ] Activar en `src/data/sitio.ts` solo las promesas que el cliente confirme.
 - [ ] Reemplazar las imágenes de IA por fotos reales.
-- [ ] Poner el dominio en `site` dentro de `astro.config.mjs`, para la imagen al compartir.
+- [ ] Conectar el dominio en el hosting y comprobar que responde antes de publicar los cambios de SEO.
+- [ ] Confirmar la atención 24/7 y, solo entonces, activar `openingHours` en `src/layouts/Base.astro` y `horario` en `sitio.ts`.
 
 ## Dónde se edita cada cosa
 
@@ -45,5 +46,6 @@ El texto `alt` del retrato y la foto que se usa se cambian en `src/data/conducto
 | `src/data/rutas.ts` | Tarifas por origen y vehículo, vigencia, destacados y destinos del pie |
 | `src/data/vehiculos.ts` | Capacidad de cada vehículo, equipaje y recomendación |
 | `src/data/conductores.ts` | Conductores y banderas para ocultar la sección o un perfil |
-| `src/data/sitio.ts` | Menú, beneficios y vehículo de Belices |
+| `src/data/sitio.ts` | Dominio, título y descripción, datos del negocio, menú y beneficios |
+| `src/data/textos-rutas.ts` | Párrafo de cada página `/taxi/*` (agrega uno si agregas una ruta) |
 | `src/data/fotos.ts` | Fotos, textos `alt` e imagen para redes |

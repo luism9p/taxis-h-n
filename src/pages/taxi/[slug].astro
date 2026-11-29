@@ -1,0 +1,159 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import CotizadorRapido from '../../components/CotizadorRapido.astro';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import { rangoPersonas, vehiculos } from '../../data/vehiculos';
+import { sitio } from '../../data/sitio';
+import Base from '../../layouts/Base.astro';
+import { formatearPrecio, mensajeRuta } from '../../scripts/cotizacion';
+import {
+  descripcionRuta,
+  enlaceRuta,
+  haciaDestino,
+  parrafoRuta,
+  todasLasRutas,
+} from '../../scripts/paginas';
+import { jsonLd, urlAbsoluta } from '../../scripts/seo';
+
+export const getStaticPaths = (() =>
+  todasLasRutas().map(({ slug, ...props }) => ({ params: { slug }, props }))) satisfies GetStaticPaths;
+
+type Props = Omit<ReturnType<typeof todasLasRutas>[number], 'slug'>;
+
+const { origen, tarifa, relacionadas } = Astro.props;
+const { destino, auto } = tarifa;
+
+const encabezado = `Taxi del ${origen.nombre} ${haciaDestino(destino)}`;
+const titulo = `Taxi Aeropuerto ${origen.ciudad} ${haciaDestino(destino)} desde ${formatearPrecio(auto)} | ${sitio.nombre}`;
+
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: `Tarifas desde ${origen.nombre}`, href: '/#rutas' },
+  { nombre: destino, href: enlaceRuta(origen.id, destino) },
+];
+const datosMigas = jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: migas.map((miga, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: miga.nombre,
+    item: urlAbsoluta(miga.href),
+  })),
+});
+---
+
+<Base titulo={titulo} descripcion={descripcionRuta(origen, tarifa)}>
+  <script slot="head" type="application/ld+json" is:inline set:html={datosMigas} />
+  <Navbar />
+
+  <main id="contenido" class="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 sm:pt-32">
+    <nav aria-label="Ruta de navegación" class="mb-6 text-sm text-gris">
+      <ol class="flex flex-wrap items-center gap-x-2">
+        {
+          migas.map((miga, i) => (
+            <li class="flex items-center gap-2">
+              {i > 0 && <span aria-hidden="true">›</span>}
+              {i === migas.length - 1 ? (
+                <span aria-current="page" class="font-semibold text-asfalto">
+                  {miga.nombre}
+                </span>
+              ) : (
+                <a href={miga.href} class="inline-block py-1 text-pacifico underline underline-offset-4">
+                  {miga.nombre}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">{encabezado}</h1>
+        <p class="max-w-2xl text-base leading-relaxed text-gris sm:text-lg">
+          {parrafoRuta(origen, tarifa)}
+        </p>
+
+        <div class="overflow-hidden rounded-3xl border border-linea bg-blanco">
+          <table class="w-full border-collapse">
+            <caption class="border-b border-linea px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-gris">
+              Precios por vehículo completo y por tramo
+            </caption>
+            <thead class="sr-only">
+              <tr>
+                <th scope="col">Vehículo y capacidad</th>
+                <th scope="col">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                vehiculos.map((vehiculo) => {
+                  const monto = tarifa[vehiculo.id];
+                  return (
+                    <tr class="border-b border-linea last:border-b-0">
+                      <th scope="row" class="px-5 py-4 text-left">
+                        <span class="block font-bold">
+                          {vehiculo.nombre} · {rangoPersonas(vehiculo.id)}
+                        </span>
+                        <span class="block text-xs font-medium text-gris">
+                          {vehiculo.capacidad.mucho
+                            ? `Con mucho equipaje, hasta ${vehiculo.capacidad.mucho} personas`
+                            : 'No recomendado con mucho equipaje'}
+                        </span>
+                      </th>
+                      <td class="whitespace-nowrap px-5 py-4 text-right text-xl font-extrabold tabular-nums">
+                        {monto === undefined ? 'A cotizar' : formatearPrecio(monto)}
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <BotonWhatsApp icono mensaje={mensajeRuta(origen.id, destino)} class="w-full px-7 py-4 sm:w-auto">
+          Reservar este viaje por WhatsApp
+        </BotonWhatsApp>
+      </div>
+
+      <div class="flex justify-center lg:col-span-5 lg:justify-end">
+        <CotizadorRapido viaje={{ origen: origen.id, destino }} />
+      </div>
+    </div>
+
+    <section aria-labelledby="titulo-relacionadas" class="mt-16">
+      <h2 id="titulo-relacionadas" class="mb-5 text-2xl font-extrabold tracking-tight">
+        Otras rutas desde el {origen.nombre}
+      </h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          relacionadas.map((otra) => (
+            <li>
+              <a
+                href={enlaceRuta(origen.id, otra.destino)}
+                class="flex h-full flex-col justify-between gap-3 rounded-3xl border border-linea bg-blanco p-5 transition-colors hover:border-asfalto"
+              >
+                <span class="font-bold leading-snug">
+                  Taxi {haciaDestino(otra.destino)}
+                </span>
+                <span class="text-sm text-gris">Auto desde {formatearPrecio(otra.auto)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8">
+        <a href="/" class="inline-block py-2 font-semibold text-pacifico underline underline-offset-4">
+          Volver a la página principal
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

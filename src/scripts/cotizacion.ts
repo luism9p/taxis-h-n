@@ -115,6 +115,19 @@ export function mensajeReserva(origen: OrigenId, destino: string, vehiculo: Vehi
   ].join('\n');
 }
 
+/** Mensaje de las páginas de ruta: el vehículo se acuerda según el grupo. */
+export function mensajeRuta(origen: OrigenId, destino: string): string {
+  return [
+    'Hola Hermanos del Norte, quiero reservar un taxi:',
+    '',
+    `Origen: ${nombreOrigen(origen)}`,
+    `Destino: ${destino}`,
+    `Precio en auto: ${buscarPrecio(origen, destino, 'auto') ?? 'a cotizar'} (por vehículo y por tramo)`,
+    'Fecha y hora: ',
+    'Pasajeros: ',
+  ].join('\n');
+}
+
 /** Conecta un formulario que usa <CamposViaje /> y <Recomendacion />. */
 export function iniciarCotizador(form: HTMLFormElement): void {
   const uno = <T extends HTMLElement>(selector: string) => form.querySelector<T>(selector)!;

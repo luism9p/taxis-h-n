@@ -1,0 +1,33 @@
+---
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import { sitio } from '../data/sitio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo={`Página no encontrada | ${sitio.nombre}`}
+  descripcion="No encontramos esa página. Vuelve al inicio o escríbenos por WhatsApp para cotizar tu viaje."
+  noIndexar
+>
+  <Navbar />
+  <main id="contenido" class="mx-auto flex min-h-[70svh] max-w-2xl flex-col items-center justify-center gap-6 px-4 pb-16 pt-32 text-center">
+    <p class="text-xs font-bold uppercase tracking-widest text-gris">Error 404</p>
+    <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">No encontramos esa página</h1>
+    <p class="text-gris">
+      Puede que el enlace haya cambiado. Revisa las tarifas desde el inicio o escríbenos y te
+      cotizamos.
+    </p>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <BotonWhatsApp icono class="px-7 py-3.5">Escríbenos por WhatsApp</BotonWhatsApp>
+      <a
+        href="/"
+        class="rounded-full bg-asfalto px-7 py-3.5 font-semibold text-blanco transition hover:bg-asfalto/85"
+      >
+        Ir a la página principal
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Base>
