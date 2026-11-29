@@ -8,17 +8,21 @@ import Marca from './Marca.astro';
 const ruta = Astro.url.pathname;
 const enlaces = menu
   .filter((e) => e.href !== '#conductores' || conductoresVisibles.length > 0)
-  .map(({ texto, href }) => ({
-    texto: href === '#conductores' && unSoloChofer ? tituloConductores : texto,
-    href: enlaceSeccion(href, ruta),
-  }));
+  .map((e) => {
+    const esChofer = e.href === '#conductores' && unSoloChofer;
+    return {
+      texto: esChofer ? tituloConductores : e.texto,
+      corto: esChofer ? tituloConductores : (e.corto ?? e.texto),
+      href: enlaceSeccion(e.href, ruta),
+    };
+  });
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-5 z-50 px-4 sm:px-6">
   <div
-    class="pointer-events-auto relative mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-linea bg-blanco/90 py-2 pl-3 pr-2 shadow-md backdrop-blur-md min-[360px]:pl-4 sm:gap-3 sm:pl-5 sm:pr-2.5"
+    class="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-linea bg-blanco/90 py-2 pl-3 pr-2 shadow-md backdrop-blur-md min-[360px]:pl-4 sm:gap-3 sm:pl-5 sm:pr-2.5"
   >
-    <a href={enlaceSeccion('#inicio', ruta)} class="min-w-0 rounded-full">
+    <a href={enlaceSeccion('#inicio', ruta)} data-fuera-del-menu class="min-w-0 rounded-full">
       <Marca claseTexto="text-xs font-bold tracking-tight min-[360px]:text-sm sm:text-lg" />
     </a>
     <nav aria-label="Principal" class="hidden md:block">
@@ -35,58 +39,134 @@ const enlaces = menu
       </ul>
     </nav>
     <div class="flex shrink-0 items-center gap-1.5">
-      <BotonWhatsApp variante="oscuro" class="min-h-11 px-3 text-sm min-[360px]:px-4 sm:px-5">
-        Reservar <span aria-hidden="true" class="hidden min-[360px]:inline">↗</span>
+      <!-- En pantallas muy angostas queda solo el ícono de WhatsApp. -->
+      <BotonWhatsApp
+        variante="oscuro"
+        etiqueta="Reservar por WhatsApp"
+        data-fuera-del-menu
+        class="size-11 text-sm min-[360px]:w-auto min-[360px]:px-4 md:px-5"
+      >
+        <svg aria-hidden="true" class="size-5 min-[360px]:hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z" />
+        </svg>
+        <span class="hidden min-[360px]:inline">Reservar</span>
+        <span aria-hidden="true" class="hidden md:inline">↗</span>
       </BotonWhatsApp>
 
-      <!-- Menú móvil: <details> funciona también sin JavaScript. -->
-      <details data-menu-movil class="group md:hidden">
-        <summary
-          aria-label="Menú"
-          class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-gris/70 bg-blanco [&::-webkit-details-marker]:hidden"
+      <button
+        type="button"
+        data-menu-boton
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label="Abrir menú"
+        class="group grid size-11 shrink-0 place-items-center rounded-full border border-gris/70 bg-blanco md:hidden"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="size-5 fill-none stroke-asfalto"
+          stroke-width="2"
+          stroke-linecap="round"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            class="size-5 fill-none stroke-asfalto"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" />
-            <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </summary>
-        <nav
-          aria-label="Principal"
-          class="absolute inset-x-0 top-full mt-2 rounded-3xl border border-linea bg-blanco p-2 shadow-lg"
-        >
-          <ul>
-            {
-              enlaces.map(({ texto, href }) => (
-                <li>
-                  <a href={href} class="block rounded-2xl px-4 py-3 font-semibold hover:bg-crema">
-                    {texto}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </details>
+          <path class="group-aria-expanded:hidden" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="hidden group-aria-expanded:block" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
   </div>
+
+  <div data-menu-fondo hidden class="pointer-events-auto fixed inset-0 -z-10 bg-asfalto/60 md:hidden"></div>
+
+  <div
+    id="menu-movil"
+    hidden
+    class="pointer-events-auto mx-auto mt-2 max-h-[calc(100svh-7rem)] max-w-5xl overflow-y-auto overscroll-contain rounded-3xl border border-linea bg-blanco p-3 shadow-xl md:hidden"
+  >
+    <nav aria-label="Principal">
+      <ul>
+        {
+          enlaces.map(({ corto, href }) => (
+            <li>
+              <a href={href} class="block rounded-2xl px-4 py-3 text-lg font-semibold hover:bg-crema">
+                {corto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <BotonWhatsApp icono class="mt-2 min-h-13 w-full text-base">Reservar por WhatsApp</BotonWhatsApp>
+  </div>
+
+  <!-- Sin JavaScript no hay panel: los enlaces quedan a la vista. -->
+  <noscript>
+    <style is:inline>
+      [data-menu-boton] {
+        display: none !important;
+      }
+    </style>
+    <nav
+      aria-label="Principal"
+      class="pointer-events-auto mx-auto mt-2 flex w-fit max-w-full flex-wrap justify-center gap-x-4 rounded-3xl border border-linea bg-blanco px-4 py-2 text-xs font-semibold md:hidden"
+    >
+      {enlaces.map(({ corto, href }) => <a href={href} class="py-1">{corto}</a>)}
+    </nav>
+  </noscript>
 </header>
 
 <script>
-  // El menú móvil también se cierra con Escape o al tocar fuera.
-  const menu = document.querySelector<HTMLDetailsElement>('details[data-menu-movil]')!;
+  const boton = document.querySelector<HTMLButtonElement>('[data-menu-boton]')!;
+  const panel = document.querySelector<HTMLElement>('#menu-movil')!;
+  const fondo = document.querySelector<HTMLElement>('[data-menu-fondo]')!;
+  /** Todo lo que queda detrás del menú abierto. */
+  const detras = () =>
+    document.querySelectorAll<HTMLElement>('body > :not(header, script), [data-fuera-del-menu]');
+  let posicion = 0;
+
+  function abrir() {
+    posicion = window.scrollY;
+    // iOS Safari solo respeta el bloqueo del desplazamiento si el body queda fijo.
+    Object.assign(document.body.style, { position: 'fixed', top: `-${posicion}px`, left: '0', right: '0' });
+    detras().forEach((el) => (el.inert = true));
+    panel.hidden = fondo.hidden = false;
+    boton.setAttribute('aria-expanded', 'true');
+    boton.setAttribute('aria-label', 'Cerrar menú');
+    panel.querySelector('a')!.focus({ preventScroll: true });
+  }
+
+  function cerrar(devolverFoco = true) {
+    if (panel.hidden) return;
+    panel.hidden = fondo.hidden = true;
+    detras().forEach((el) => (el.inert = false));
+    Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+    window.scrollTo({ top: posicion, behavior: 'instant' });
+    boton.setAttribute('aria-expanded', 'false');
+    boton.setAttribute('aria-label', 'Abrir menú');
+    if (devolverFoco) boton.focus({ preventScroll: true });
+  }
+
+  boton.addEventListener('click', () => (panel.hidden ? abrir() : cerrar()));
+  fondo.addEventListener('click', () => cerrar());
+  // Se cierra antes de que scroll-suave.ts desplace (este aviso llega primero).
+  panel.addEventListener('click', (evento) => {
+    if ((evento.target as Element).closest('a')) cerrar(false);
+  });
 
   document.addEventListener('keydown', (evento) => {
-    if (evento.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary')!.focus();
+    if (panel.hidden) return;
+    if (evento.key === 'Escape') {
+      evento.preventDefault();
+      cerrar();
+    } else if (evento.key === 'Tab') {
+      // El foco da la vuelta entre el botón del menú y los enlaces del panel.
+      const ciclo = [boton, ...panel.querySelectorAll<HTMLElement>('a')];
+      const actual = ciclo.indexOf(document.activeElement as HTMLElement);
+      const paso = evento.shiftKey ? -1 : 1;
+      evento.preventDefault();
+      ciclo[(actual + paso + ciclo.length) % ciclo.length].focus();
+    }
   });
-  document.addEventListener('click', (evento) => {
-    if (menu.open && !menu.contains(evento.target as Node)) menu.open = false;
-  });
+
+  window.matchMedia('(min-width: 48rem)').addEventListener('change', () => cerrar(false));
+  window.addEventListener('pagehide', () => cerrar(false));
 </script>

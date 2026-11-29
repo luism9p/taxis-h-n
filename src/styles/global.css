@@ -148,14 +148,126 @@
     }
   }
 
-  /* 16px en móvil para que iOS no haga zoom al tocar el campo. */
+  /*
+   * Campos de formulario: altura fija e iguales también en iOS, y letra de 16px
+   * para que Safari no haga zoom al tocarlos.
+   */
   .campo {
-    @apply min-h-12 w-full rounded-2xl border border-gris/70 bg-crema px-3 text-base font-medium text-asfalto sm:text-sm;
+    @apply h-12 w-full min-w-0 rounded-2xl border border-gris/70 bg-crema px-3 text-base font-medium text-asfalto;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
-  /* Menos margen para que la fecha entre completa en columnas angostas. */
-  .campo[type="date"] {
-    padding-inline: 0.5rem;
+  .campo-boleto {
+    @apply h-11 w-full min-w-0 border-b border-gris/70 bg-blanco text-base font-semibold text-asfalto;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  /* Sin la apariencia del sistema, la flecha del selector se dibuja aquí. */
+  select.campo,
+  select.campo-boleto {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B564D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    background-position: right 0.75rem center;
+    padding-right: 2.25rem;
+    text-overflow: ellipsis;
+  }
+
+  select.campo-boleto {
+    background-position: right center;
+    padding-right: 1.5rem;
+  }
+
+  /* Fecha: iOS la muestra vacía, así que lleva texto e ícono propios. */
+  .campo-fecha {
+    position: relative;
+    min-width: 0;
+  }
+
+  .campo-fecha input {
+    display: block;
+    cursor: pointer;
+    line-height: 1.5;
+    padding-right: 2.25rem;
+    text-align: left;
+  }
+
+  .campo-fecha input::-webkit-date-and-time-value {
+    margin: 0;
+    min-height: 1.5em;
+    text-align: left;
+  }
+
+  .campo-fecha input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  .campo-fecha-texto,
+  .campo-fecha-icono {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .campo-fecha-texto {
+    display: none;
+    left: 0.8125rem;
+    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-gris);
+  }
+
+  .campo-fecha-icono {
+    right: 0.75rem;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .campo-fecha input.campo-boleto ~ .campo-fecha-texto {
+    left: 0;
+  }
+
+  .campo-fecha input.campo-boleto ~ .campo-fecha-icono {
+    right: 0;
+  }
+
+  .campo-fecha[data-vacio] .campo-fecha-texto {
+    display: block;
+  }
+
+  .campo-fecha[data-vacio] input {
+    color: transparent;
+  }
+
+  .campo-fecha[data-vacio] input::-webkit-datetime-edit {
+    opacity: 0;
+  }
+
+  /* Con teclado en computadora se ve lo que se va escribiendo. */
+  @media (pointer: fine) {
+    .campo-fecha[data-vacio] input:focus {
+      color: var(--color-asfalto);
+    }
+
+    .campo-fecha[data-vacio] input:focus::-webkit-datetime-edit {
+      opacity: 1;
+    }
+
+    .campo-fecha[data-vacio]:focus-within .campo-fecha-texto {
+      display: none;
+    }
+  }
+
+  /* En la tarjeta compacta de escritorio el texto es un poco menor. */
+  @media (min-width: 64rem) {
+    #cotizador-rapido .campo-fecha-texto {
+      font-size: 0.875rem;
+    }
   }
 
   /* Contador de pasajeros: los botones − y + reemplazan las flechas del navegador. */
@@ -167,9 +279,5 @@
   .contador::-webkit-outer-spin-button {
     appearance: none;
     margin: 0;
-  }
-
-  .campo-boleto {
-    @apply min-h-11 w-full border-b border-gris/70 bg-blanco text-base font-semibold text-asfalto;
   }
 }

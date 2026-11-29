@@ -23,7 +23,7 @@ export const negocio = {
 export const menu = [
   { texto: 'Inicio', href: '#inicio' },
   { texto: 'Tarifas', href: '#rutas' },
-  { texto: 'Boleto digital', href: '#cotizador' },
+  { texto: 'Boleto digital', corto: 'Boleto', href: '#cotizador' },
   { texto: 'Conductores', href: '#conductores' },
 ];
 
