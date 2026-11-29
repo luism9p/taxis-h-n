@@ -21,10 +21,10 @@ export const negocio = {
 };
 
 export const menu = [
-  { texto: 'Inicio', href: '/#inicio' },
-  { texto: 'Tarifas', href: '/#rutas' },
-  { texto: 'Boleto digital', href: '/#cotizador' },
-  { texto: 'Conductores', href: '/#conductores' },
+  { texto: 'Inicio', href: '#inicio' },
+  { texto: 'Tarifas', href: '#rutas' },
+  { texto: 'Boleto digital', href: '#cotizador' },
+  { texto: 'Conductores', href: '#conductores' },
 ];
 
 export const beneficios = [
