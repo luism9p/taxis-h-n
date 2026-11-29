@@ -30,7 +30,7 @@ const opcionesOrigen = [
   { id: 'otro', nombre: 'Otro' },
 ];
 const botonPaso =
-  'grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-gris/70 bg-blanco text-xl font-bold leading-none aria-disabled:cursor-not-allowed aria-disabled:opacity-40 lg:size-10';
+  'grid size-12 shrink-0 cursor-pointer place-items-center rounded-xl border border-gris/70 bg-blanco text-xl font-bold leading-none aria-disabled:cursor-not-allowed aria-disabled:opacity-40 lg:size-10';
 ---
 
 <div class:list={['min-w-0 space-y-1', claseAncho]}>
@@ -59,11 +59,24 @@ const botonPaso =
 </div>
 <div class="min-w-0 space-y-1">
   <label for={`${prefijo}-fecha`} class={claseEtiqueta}>Fecha</label>
-  <input type="date" id={`${prefijo}-fecha`} data-campo="fecha" class={claseControl} />
+  <div class="campo-fecha" data-campo-fecha>
+    <input type="date" id={`${prefijo}-fecha`} data-campo="fecha" class={claseControl} />
+    <span aria-hidden="true" class="campo-fecha-texto">Elige la fecha</span>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      class="campo-fecha-icono fill-none stroke-asfalto"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" />
+    </svg>
+  </div>
 </div>
 <div class="min-w-0 space-y-1">
   <label for={`${prefijo}-pasajeros`} class={claseEtiqueta}>¿Cuántos viajan?</label>
-  <div class="flex items-center gap-1">
+  <div class="flex min-w-0 items-center gap-2 lg:gap-1">
     <button type="button" data-paso="-1" aria-label="Quitar un pasajero" class={botonPaso}>
       <span aria-hidden="true">−</span>
     </button>
@@ -76,7 +89,7 @@ const botonPaso =
       step="1"
       value={grupoInicial.pasajeros}
       inputmode="numeric"
-      class="contador min-h-11 w-full min-w-0 rounded-xl bg-transparent text-center text-lg font-extrabold lg:min-h-10"
+      class="contador h-12 w-full min-w-0 flex-1 rounded-xl bg-transparent px-0 text-center text-lg font-extrabold lg:h-10"
     />
     <button type="button" data-paso="1" aria-label="Agregar un pasajero" class={botonPaso}>
       <span aria-hidden="true">+</span>

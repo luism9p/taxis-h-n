@@ -144,6 +144,22 @@ export function iniciarCotizador(form: HTMLFormElement): void {
   // "en-CA" da AAAA-MM-DD en la hora local.
   fecha.min = new Date().toLocaleDateString('en-CA');
 
+  // Mientras no haya fecha se muestra "Elige la fecha".
+  const cajaFecha = uno('[data-campo-fecha]');
+  const marcarFecha = () => cajaFecha.toggleAttribute('data-vacio', !fecha.value);
+  fecha.addEventListener('input', marcarFecha);
+  fecha.addEventListener('change', marcarFecha);
+  window.addEventListener('pageshow', marcarFecha);
+  // Tocar cualquier parte del campo abre el calendario.
+  fecha.addEventListener('click', () => {
+    try {
+      fecha.showPicker?.();
+    } catch {
+      // El navegador ya lo abre por su cuenta o no lo permite.
+    }
+  });
+  marcarFecha();
+
   const { minimo, maximo } = pasajerosLimite;
   const ajustar = (valor: number) =>
     Number.isFinite(valor) ? Math.min(maximo, Math.max(minimo, Math.round(valor))) : minimo;

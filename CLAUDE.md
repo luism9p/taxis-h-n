@@ -58,6 +58,7 @@ Las de la maqueta aprobada:
 ## Diseño y accesibilidad
 
 - Mobile-first: estilos base para móvil, ampliar con `sm:`, `md:`, `lg:`.
+- Campos de formulario: usar `.campo` o `.campo-boleto` (altura fija y 16px, para iOS); la fecha va dentro de `.campo-fecha`.
 - Contraste AA. `gris` y `pacifico` solo sobre `crema`, `arena` o `blanco`; sobre `asfalto` usar `crema`.
 - En zonas oscuras, agregar la clase `sobre-oscuro` para que el foco se vea.
 - `linea` es decorativa (contraste 1.4:1): el borde que identifica un campo o control necesita 3:1, por ejemplo `gris`.

@@ -41,9 +41,6 @@ document.addEventListener('click', (evento) => {
   const enlace = (evento.target as Element).closest('a');
   if (!enlace) return;
 
-  const menu = enlace.closest<HTMLDetailsElement>('details[data-menu-movil]');
-  if (menu) menu.open = false;
-
   const href = enlace.getAttribute('href') ?? '';
   if (!href.startsWith('#')) return;
 
@@ -51,8 +48,8 @@ document.addEventListener('click', (evento) => {
   if (!buscarDestino(id)) return;
   evento.preventDefault();
   limpiarDireccion();
-  // Con el menú móvil, primero se cierra el panel y luego se desplaza.
-  if (menu) requestAnimationFrame(() => irA(id));
+  // Desde el menú móvil, el panel ya se cerró: se desplaza en el siguiente cuadro.
+  if (enlace.closest('#menu-movil')) requestAnimationFrame(() => irA(id));
   else irA(id);
 });
 

@@ -19,7 +19,7 @@ import CotizadorRapido from './CotizadorRapido.astro';
     class="hero-rejilla lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-8 lg:pl-6 xl:grid-cols-[minmax(0,1fr)_23rem]"
   >
     <div
-      class="relative flex min-h-[clamp(40rem,100svh,56.25rem)] flex-col px-4 pb-8 pt-28 sm:px-6 lg:static lg:min-h-0 lg:px-0 lg:pb-12"
+      class="relative px-4 pb-10 pt-28 sm:px-6 lg:static lg:px-0 lg:pb-12"
     >
       <!-- En escritorio este bloque se ancla a la sección entera. -->
       <div class="absolute inset-0 overflow-hidden">
@@ -38,7 +38,7 @@ import CotizadorRapido from './CotizadorRapido.astro';
       </div>
 
       <div
-        class="sobre-oscuro relative isolate flex flex-1 flex-col justify-between gap-6 text-blanco lg:block lg:space-y-8"
+        class="sobre-oscuro relative isolate space-y-6 text-blanco lg:space-y-8"
       >
         <div class="hero-sombra relative space-y-4 sm:space-y-6">
           <h1
@@ -56,13 +56,13 @@ import CotizadorRapido from './CotizadorRapido.astro';
             ciudad del norte, con precio fijo.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-4">
-          <BotonWhatsApp icono class="px-6 py-3.5 text-sm sm:px-7 sm:text-base">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <BotonWhatsApp icono class="min-h-13 w-full px-6 text-base sm:w-auto sm:px-7">
             Reservar por WhatsApp
           </BotonWhatsApp>
           <a
             href="#rutas"
-            class="inline-flex items-center gap-2 rounded-full border border-blanco bg-asfalto/40 px-6 py-3.5 font-medium backdrop-blur-md transition hover:bg-asfalto/60"
+            class="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border border-blanco bg-asfalto/40 px-6 font-medium backdrop-blur-md transition hover:bg-asfalto/60 sm:w-auto"
           >
             Ver tarifas <span aria-hidden="true">↗</span>
           </a>
