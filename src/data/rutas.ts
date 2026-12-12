@@ -60,12 +60,25 @@ const desdeAeropuertoTalara: Tarifa[] = [
   { destino: 'Aguas Verdes', auto: 450, camioneta: 500 },
 ];
 
+// Desde Piura, la van sin precio se cotiza por WhatsApp.
+const desdeAeropuertoPiura: Tarifa[] = [
+  { destino: 'Vichayito', auto: 270, camioneta: 380, van: 600 },
+  { destino: 'Máncora', auto: 250, camioneta: 350 },
+  // TODO: confirmar la camioneta de Decameron (380) y Punta Sal (430), porque podrían estar cruzados.
+  { destino: 'Hotel Decameron', auto: 320, camioneta: 380 },
+  { destino: 'Punta Sal', auto: 300, camioneta: 430, van: 500 },
+  { destino: 'Bocapán', auto: 350, camioneta: 430 },
+  { destino: 'Zorritos', auto: 380, camioneta: 450, van: 500 },
+  { destino: 'Tumbes', auto: 450, camioneta: 550 },
+];
+
 export const origenes = [
   {
     id: 'tumbes',
     ciudad: 'Tumbes',
     nombre: 'Aeropuerto de Tumbes',
     nombreCompleto: 'Aeropuerto de Tumbes (TBP)',
+    iata: 'TBP',
     pestana: 'Desde aeropuerto de Tumbes',
     tarifas: desdeAeropuertoTumbes,
   },
@@ -74,8 +87,18 @@ export const origenes = [
     ciudad: 'Talara',
     nombre: 'Aeropuerto de Talara',
     nombreCompleto: 'Aeropuerto de Talara (TYL)',
+    iata: 'TYL',
     pestana: 'Desde aeropuerto de Talara',
     tarifas: desdeAeropuertoTalara,
+  },
+  {
+    id: 'piura',
+    ciudad: 'Piura',
+    nombre: 'Aeropuerto de Piura',
+    nombreCompleto: 'Aeropuerto de Piura (PIU)',
+    iata: 'PIU',
+    pestana: 'Desde aeropuerto de Piura',
+    tarifas: desdeAeropuertoPiura,
   },
 ] as const;
 

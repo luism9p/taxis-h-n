@@ -6,7 +6,7 @@ export const sitio = {
   /** Título y descripción de la portada. */
   titulo: 'Taxi en Tumbes y Talara | Traslados al aeropuerto y playas | Hermanos del Norte',
   descripcion:
-    'Taxi turístico en el aeropuerto de Tumbes y Talara a Máncora, Punta Sal y Zorritos. Autos, camionetas y vans con chofer y precio fijo.',
+    'Taxi turístico desde los aeropuertos de Talara, Piura y Tumbes a Máncora, Punta Sal y Zorritos. Autos, camionetas y vans con chofer y precio fijo.',
 };
 
 /** Datos del negocio para buscadores (JSON-LD). */

@@ -5,6 +5,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/global.css';
 import { contacto } from '../data/contacto';
 import { imagenRedes } from '../data/fotos';
+import { origenes } from '../data/rutas';
 import { negocio, sitio } from '../data/sitio';
 import { jsonLd, urlAbsoluta } from '../scripts/seo';
 
@@ -36,7 +37,11 @@ const datosNegocio = jsonLd({
     addressRegion: negocio.region,
     addressCountry: negocio.pais,
   },
-  areaServed: negocio.zonas.map((name) => ({ '@type': 'Place', name })),
+  areaServed: [
+    ...negocio.zonas.map((name) => ({ '@type': 'Place', name })),
+    // Los tres aeropuertos de origen: Talara, Piura y Tumbes.
+    ...origenes.map((o) => ({ '@type': 'Airport', name: o.nombreCompleto, iataCode: o.iata })),
+  ],
   openingHours: negocio.horario,
 });
 ---

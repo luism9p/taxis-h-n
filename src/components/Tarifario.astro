@@ -11,7 +11,7 @@ import { enlaceRuta } from '../scripts/paginas';
   <div
     role="tablist"
     aria-label="Aeropuerto de partida"
-    class="grid grid-cols-2 gap-1 rounded-3xl border border-linea bg-blanco p-1 sm:rounded-full"
+    class="grid grid-cols-3 gap-1 rounded-3xl border border-linea bg-blanco p-1 sm:rounded-full"
   >
     {
       origenes.map((origen, i) => (
@@ -22,7 +22,7 @@ import { enlaceRuta } from '../scripts/paginas';
           aria-controls={`panel-${origen.id}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class="min-h-12 rounded-3xl px-3 py-2 text-sm font-semibold leading-tight text-gris transition-colors aria-selected:bg-asfalto aria-selected:text-blanco sm:rounded-full"
+          class="min-h-12 rounded-3xl px-2 py-2 text-xs sm:px-3 sm:text-sm font-semibold leading-tight text-gris transition-colors aria-selected:bg-asfalto aria-selected:text-blanco sm:rounded-full"
         >
           {origen.pestana}
         </button>
@@ -115,7 +115,7 @@ import { enlaceRuta } from '../scripts/paginas';
           </tbody>
         </table>
         <p data-sin-resultados hidden class="px-5 py-6 text-sm text-gris">
-          No hay destinos con ese nombre desde este aeropuerto. Revisa la otra pestaña o escríbenos.
+          No hay destinos con ese nombre desde este aeropuerto. Revisa las otras pestañas o escríbenos.
         </p>
       </div>
     ))
@@ -186,6 +186,6 @@ import { enlaceRuta } from '../scripts/paginas';
   });
 
   buscador.addEventListener('input', filtrar);
-  // Sin JavaScript se ven las dos tablas; con él, solo la pestaña activa.
+  // Sin JavaScript se ven todas las tablas; con él, solo la pestaña activa.
   elegir(pestanas[0]);
 </script>

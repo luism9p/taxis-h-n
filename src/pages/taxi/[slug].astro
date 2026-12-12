@@ -26,7 +26,7 @@ const { origen, tarifa, relacionadas } = Astro.props;
 const { destino, auto } = tarifa;
 
 const encabezado = `Taxi del ${origen.nombre} ${haciaDestino(destino)}`;
-const titulo = `Taxi Aeropuerto ${origen.ciudad} ${haciaDestino(destino)} desde ${formatearPrecio(auto)} | ${sitio.nombre}`;
+const titulo = `Taxi Aeropuerto de ${origen.ciudad} ${haciaDestino(destino)} desde ${formatearPrecio(auto)} | ${sitio.nombre}`;
 
 const migas = [
   { nombre: 'Inicio', href: '/' },

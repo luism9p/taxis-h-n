@@ -84,4 +84,18 @@ export const textosRutas: Record<string, string> = {
     'El traslado del aeropuerto de Talara a Tumbes cuesta S/ {auto} en auto o S/ {camioneta} en camioneta, por vehículo y tramo. Con tres personas en auto, cada una pone unos S/ {auto3}. Tú eliges cuándo salir.',
   'talara|Aguas Verdes':
     'Para ir hasta la frontera desde Talara, el auto vale S/ {auto} y la camioneta S/ {camioneta}. Es un viaje privado, con aire acondicionado y cobrado por unidad. Agenda la partida en el horario que te convenga.',
+  'piura|Vichayito':
+    'Si aterrizas en Piura y te alojas en Vichayito, el auto cuesta S/ {auto}, la camioneta S/ {camioneta} y la van S/ {van}. Pagas el vehículo entero para ese tramo, no cada asiento, y eliges la hora de recojo según tu vuelo.',
+  'piura|Máncora':
+    'Del aeropuerto de Piura a Máncora pagas S/ {auto} en auto, para un máximo de tres personas: unos S/ {auto3} cada uno si van tres. Con tablas de surf o mucho equipaje, la camioneta de S/ {camioneta} lleva {camionetaMucho} personas. Reserva para la hora en que aterrice tu vuelo.',
+  'piura|Hotel Decameron':
+    '¿Vuelas a Piura y te hospedas en el Decameron? El auto hasta el hotel cuesta S/ {auto} y la camioneta S/ {camioneta}; si tu grupo necesita van, te la cotizamos por WhatsApp. Cada precio cubre la unidad completa en un sentido.',
+  'piura|Punta Sal':
+    'Para llegar a Punta Sal desde el aeropuerto de Piura tienes tres precios fijos: S/ {auto} en auto, S/ {camioneta} en camioneta y S/ {van} en van, pensada para {vanRango}. Todos son por vehículo y por tramo, con salida a la hora que elijas.',
+  'piura|Bocapán':
+    'El traslado a Bocapán sale S/ {auto} en auto o S/ {camioneta} en camioneta de tres filas, con chofer y aire acondicionado. Entre seis, la camioneta queda en cerca de S/ {camioneta6} por persona. La van se cotiza por WhatsApp.',
+  'piura|Zorritos':
+    'A Zorritos, en la costa de Tumbes, vas desde el aeropuerto de Piura por S/ {auto} en auto, S/ {camioneta} en camioneta o S/ {van} en van. No cobramos por pasajero sino por la unidad, y puedes agendar el viaje de día, de noche o de madrugada.',
+  'piura|Tumbes':
+    'Si llegas a Piura y tu destino final es la ciudad de Tumbes, el auto con chofer cuesta S/ {auto} y la camioneta S/ {camioneta}, solo ida. Dinos en qué punto de Tumbes te dejamos y a qué hora sales; la van se cotiza aparte por WhatsApp.',
 };
