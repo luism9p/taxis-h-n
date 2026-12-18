@@ -4,7 +4,7 @@ export const sitio = {
   /** Dominio final. Es el único lugar donde se escribe. */
   url: 'https://www.hermanosdelnorte.com',
   /** Título y descripción de la portada. */
-  titulo: 'Taxi en Tumbes y Talara | Traslados al aeropuerto y playas | Hermanos del Norte',
+  titulo: 'Taxi aeropuerto Tumbes y Talara | Hermanos del Norte',
   descripcion:
     'Taxi turístico en el aeropuerto de Tumbes y Talara a Máncora, Punta Sal y Zorritos. Autos, camionetas y vans con chofer y precio fijo.',
 };

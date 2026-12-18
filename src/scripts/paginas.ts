@@ -51,11 +51,26 @@ export function parrafoRuta(origen: Origen, tarifa: Tarifa): string {
   });
 }
 
+/** Largos que los buscadores suelen mostrar sin cortar. */
+const MAXIMO_TITULO = 60;
+const MAXIMO_DESCRIPCION = 160;
+
+/** Sin el nombre de la marca, para que se vea el precio. Si no entra, se omite "Aeropuerto". */
+export function tituloRuta(origen: Origen, { destino, auto }: Tarifa): string {
+  const resto = `${origen.ciudad} ${haciaDestino(destino)} desde ${formatearPrecio(auto)}`;
+  const completo = `Taxi Aeropuerto ${resto}`;
+  return completo.length <= MAXIMO_TITULO ? completo : `Taxi ${resto}`;
+}
+
 export function descripcionRuta(origen: Origen, { destino, auto, camioneta, van }: Tarifa): string {
   const resto = van
     ? `camioneta ${formatearPrecio(camioneta)} y van ${formatearPrecio(van)}`
     : `camioneta ${formatearPrecio(camioneta)}`;
-  return `Taxi del aeropuerto de ${origen.ciudad} ${haciaDestino(destino)}: auto (1–3 personas) ${formatearPrecio(auto)}, ${resto}. Precio fijo por vehículo; reserva por WhatsApp.`;
+  const precios = `Taxi del aeropuerto de ${origen.ciudad} ${haciaDestino(destino)}: auto (1–3 personas) ${formatearPrecio(auto)}, ${resto}.`;
+  const completa = `${precios} Precio fijo por vehículo; reserva por WhatsApp.`;
+  return completa.length <= MAXIMO_DESCRIPCION
+    ? completa
+    : `${precios} Precio fijo; reserva por WhatsApp.`;
 }
 
 export function todasLasRutas() {
